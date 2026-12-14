@@ -248,6 +248,44 @@ const TH=[
 const SORD={N:1,I:2,E:3,P:4,U:5,C:6},rk=t=>t.n==='Florence Nightingale'?0:t.s?SORD[t.s]:t.es?9:8;
 TH.sort((a,b)=>rk(a)-rk(b));
 const BOOKS=TH.map(t=>t.b).filter(Boolean);
+/* ===== Preguntas al estilo EIR (teóricas). Las marcadas con convocatoria salieron en el examen real, reescritas con otras palabras; el resto sigue los mismos patrones ===== */
+const CE="Teóricas · estilo EIR";
+const EIRQ=[
+[CE,"¿Qué autora describe un modelo de relación enfermera-paciente en cuatro fases: orientación, identificación, explotación y resolución?",["Hildegard Peplau","Marjory Gordon","Dorothea Orem","Callista Roy"],"Peplau. Salió en el EIR 2022/23 (nº 14 en la V0) con estas mismas opciones."],
+[CE,"El modelo de adaptación corresponde a:",["Callista Roy","Virginia Henderson","Dorothea Orem","Marjory Gordon"],"Roy. Salió en el EIR 2021/22 (nº 13 en la V0)."],
+[CE,"¿Qué teoría o modelo desarrolló Sor Callista Roy?",["Modelo de adaptación","Modelo de sistemas","Modelo de la conservación","Teoría de las transiciones"],"Modelo de adaptación (sistemas: Neuman; conservación: Levine; transiciones: Meleis). Salió en el EIR 2025/26 (nº 124)."],
+[CE,"¿Qué enfermera desarrolló la teoría de promoción de la salud?",["Nola J. Pender","Linda Carpenito","Madeleine Leininger","Afaf Meleis"],"Pender. Salió en el EIR 2019/20 (nº 76 en la versión única). Carpenito es de diagnósticos; Leininger, de cuidados culturales; Meleis, de transiciones."],
+[CE,"¿Quién se considera la fundadora de la enfermería transcultural y de los cuidados culturales?",["Madeleine Leininger","Evelyn Adam","Myra Levine","Afaf Meleis"],"Leininger. Salió en el EIR 2024/25 (nº 12) con Adam, Levine y Meleis como distractoras."],
+[CE,"¿Qué modelo conceptual usa las «líneas de resistencia» como factores de protección frente a un estresor?",["Modelo de sistemas de Betty Neuman","Modelo de la conservación de Levine","Sistema conceptual de King","Modelo de adaptación de Roy"],"Neuman: línea flexible de defensa, línea normal de defensa y líneas de resistencia. Salió en el EIR 2023/24 (nº 18)."],
+[CE,"Según Benner, la enfermera que reconoce lo más importante de la situación y actúa de forma intuitiva gracias a lo que ya conoce se encuentra en la etapa de:",["Eficiente (proficient)","Principiante","Principiante avanzada","Competente"],"Eficiente: ya percibe la situación como un todo, aunque todavía decide de forma analítica. La siguiente etapa es la de experta. Salió en el EIR 2023/24 (nº 19)."],
+[CE,"¿Quién acuñó el término «enfermera de salud pública» al trabajar con inmigrantes pobres a principios del siglo XX?",["Lillian Wald","Cicely Saunders","Cicely Williams","Patricia Benner"],"Wald (Henry Street Settlement, 1893). Salió en el EIR 2023/24 (nº 16). Saunders es de cuidados paliativos."],
+[CE,"Según Riegel, la teoría del autocuidado en enfermedades crónicas se apoya en tres conceptos clave:",["Mantenimiento, monitorización y gestión del autocuidado","Educación, compensación y mantenimiento","Necesidad, adaptación y gestión del cuidado","Monitorización, compensación y apoyo"],"Riegel: mantenimiento, monitorización y gestión. Salió en el EIR 2023/24 (nº 22)."],
+[CE,"¿Qué teórica plantea los conceptos de persona, salud, entorno y cuidado definiendo el entorno como los elementos externos que afectan a la salud?",["Virginia Henderson","Callista Roy","Hildegard Peplau","Florence Nightingale"],"Nightingale. Salió en el EIR 2018/19 (nº 25); la clave sale de la versión resuelta que usé, no de la web del Ministerio."],
+[CE,"¿Qué escuela se relaciona con el paradigma de transformación?",["Escuela de caring","Escuela de las necesidades","Escuela de los efectos deseables","Escuela de la interacción"],"Transformación: caring (y también el ser humano unitario). Salió en el EIR 2024/25 (nº 11)."],
+[CE,"Según Virginia Henderson, las manifestaciones de dependencia proceden de la falta de:",["Fuerza, voluntad o conocimientos","Autocuidado terapéutico","Capacidad de adaptación","Relación interpersonal"],"Henderson: falta de fuerza, voluntad o conocimientos. Salió en el EIR 2025/26 (nº 127)."],
+[CE,"¿Cuántas necesidades básicas propone Henderson?",["14","11","12","21"],"14. Las 11 son patrones de Gordon; los 21 son problemas de Abdellah; las 12 son actividades de la vida de Roper-Logan-Tierney."],
+[CE,"Una persona refiere una alergia a un medicamento. ¿En qué patrón funcional de Gordon se registra?",["Percepción-manejo de la salud","Autopercepción-autoconcepto","Cognitivo-perceptual","Rol-relaciones"],"Percepción-manejo de la salud. Salió en el EIR 2025/26 (nº 131)."],
+[CE,"En los patrones funcionales de Gordon, ¿dónde se valoran las capacidades afectivas y el estado emocional percibido?",["Autopercepción-autoconcepto","Cognitivo-perceptual","Rol-relaciones","Adaptación-tolerancia al estrés"],"Autopercepción-autoconcepto. Pregunta parecida en el EIR 2017/18 (nº 27)."],
+[CE,"En el EIR 2020/21 se pidió ubicar el «insight» de una persona con esquizofrenia en los patrones de Gordon. ¿Qué patrón dio la clave oficial?",["Percepción-mantenimiento de la salud","Cognitivo-perceptivo","Nutricional-metabólico","Afrontamiento-tolerancia al estrés"],"Percepción-mantenimiento de la salud (nº 82 de la V0, según la plantilla oficial)."],
+[CE,"¿Qué autora desarrolló «El útil arte de la enfermería clínica»?",["Ernestine Wiedenbach","Lydia Hall","Faye Glenn Abdellah","Nancy Roper"],"Wiedenbach: filosofía, propósito, práctica y arte. Salió en el EIR 2020/21 (nº 10): las otras combinaciones de la pregunta eran falsas."],
+[CE,"¿A quién corresponde el modelo del núcleo, el cuidado y la curación?",["Lydia Hall","Faye Glenn Abdellah","Myra Levine","Nancy Roper"],"Hall (core, care, cure). Abdellah es de los 21 problemas; Levine, de la conservación. Se usó como distractora en el EIR 2020/21."],
+[CE,"La teoría del proceso deliberativo de enfermería pertenece a:",["Ida Jean Orlando","Nancy Roper","Ernestine Wiedenbach","Joyce Travelbee"],"Orlando. Roper-Logan-Tierney es el modelo de las 12 actividades de la vida."],
+[CE,"¿Qué afirmación sobre Peplau es correcta?",["Define la enfermería como un proceso interpersonal terapéutico y significativo","En el rol de sustituta no establece ningún vínculo con el paciente","Sus fases son orientación, identificación, intervención y resolución","Su modelo se centra en las 14 necesidades"],"La fase intermedia es «explotación» (aprovechamiento), no «intervención». Salió en el EIR 2025/26 (nº 136)."],
+[CE,"¿En qué paradigma se considera que se sitúa actualmente la enfermería?",["Transformación","Categorización","Integración","Positivismo biomédico"],"Transformación. Salió en el EIR 2025/26 (nº 125), junto con distractores sobre el metaparadigma."],
+[CE,"¿Qué enfermera estadounidense promovió el concepto de control de la natalidad?",["Margaret Sanger","Linda Richards","Mary Seacole","Mabel Keaton Staupers"],"Sanger. Richards fue la primera enfermera titulada de EE. UU.; Seacole, la enfermera de Crimea; Staupers luchó contra la segregación en enfermería. Salió en el EIR 2025/26 (nº 126)."],
+[CE,"La teoría de las transiciones, con la suplementación del rol, es de:",["Afaf Meleis","Evelyn Adam","Myra Levine","Madeleine Leininger"],"Meleis. Mismo patrón de distractoras que el EIR 2024/25."],
+[CE,"¿Qué autora formuló la teoría del confort, con alivio, tranquilidad y trascendencia?",["Katharine Kolcaba","Kristen Swanson","Ramona Mercer","Barbara Riegel"],"Kolcaba, teoría de rango medio."],
+[CE,"Los cuatro principios de conservación (energía, integridad estructural, personal y social) son de:",["Myra Levine","Dorothy Johnson","Imogene King","Betty Neuman"],"Levine, escuela de los efectos deseables."],
+[CE,"El modelo del sistema conductual, con la enfermería como factor regulador externo, es de:",["Dorothy Johnson","Dorothea Orem","Imogene King","Callista Roy"],"Johnson, mentora de Roy."],
+[CE,"La teoría de la consecución de metas, con sistemas personal, interpersonal y social, es de:",["Imogene King","Betty Neuman","Dorothy Johnson","Hildegard Peplau"],"King."],
+[CE,"Los cinco procesos «conocer, estar con, hacer por, posibilitar y mantener las creencias» pertenecen a:",["Kristen Swanson","Jean Watson","Patricia Benner","Madeleine Leininger"],"Swanson, teoría de los cuidados (rango medio)."],
+[CE,"¿Qué teoría describe el logro del rol maternal hasta alcanzar la identidad materna?",["Ramona Mercer","Kristen Swanson","Afaf Meleis","Katharine Kolcaba"],"Mercer, muy usada en la especialidad de matrona."],
+[CE,"La enfermería como ciencia del ser humano unitario pertenece a la escuela de:",["Martha Rogers","Dorothea Orem","Jean Watson","Betty Neuman"],"Rogers, escuela del ser humano unitario (paradigma de transformación), de la que parten Newman y Parse."],
+[CE,"El modelo Sunrise (sol naciente) pertenece a:",["Madeleine Leininger","Jean Watson","Patricia Benner","Callista Roy"],"Leininger, teoría de la diversidad y universalidad de los cuidados culturales."],
+[CE,"¿Qué obra de Florence Nightingale es la de referencia?",["Notas sobre enfermería","Principios básicos de los cuidados de enfermería","De novata a experta","Introducción a la enfermería: un modelo de adaptación"],"Notas sobre enfermería (1859). Los otros títulos son de Henderson, Benner y Roy."],
+[CE,"En la escala de Benner, ¿qué etapa viene justo después de la de competente?",["Eficiente","Principiante avanzada","Experta","Principiante"],"Orden: principiante, principiante avanzada, competente, eficiente y experta."],
+[CE,"Las 12 actividades de la vida y el continuo de dependencia-independencia corresponden a:",["Roper, Logan y Tierney","Virginia Henderson","Faye Glenn Abdellah","Marjory Gordon"],"Roper-Logan-Tierney, modelo basado en actividades de la vida, derivado de Henderson."]
+];
 function theorQs(){
   const out=[],C="Teóricas y escuelas";const schools=Object.values(ESC),pars=Object.values(PAR);
   TH.map(t=>({...t,th:pl(t.th),k:pl(t.k)})).forEach(t=>{
@@ -275,8 +313,8 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v)
 let QS=[];
 function buildBank(){
   const extra=store.get('eir_extra',[]);
-  QS=[...BANK.map(b=>({cat:b[0],q:b[1],opts:b[2],ex:b[3]})),...theorQs(),...extra.map(b=>({cat:b.cat||'Mis preguntas',q:b.q,opts:b.opts,ex:b.ex||''}))];
-  const ALLQ=store.get('eir_all',false),BASE=new Set([T1,T2,T3,T4,T5,T6,T7,T8]),FOCUS=[T1,T2,'Teóricas y escuelas'];
+  QS=[...BANK.map(b=>({cat:b[0],q:b[1],opts:b[2],ex:b[3]})),...theorQs(),...EIRQ.map(b=>({cat:b[0],q:b[1],opts:b[2],ex:b[3]})),...extra.map(b=>({cat:b.cat||'Mis preguntas',q:b.q,opts:b.opts,ex:b.ex||''}))];
+  const ALLQ=store.get('eir_all',false),BASE=new Set([T1,T2,T3,T4,T5,T6,T7,T8]),FOCUS=[T1,T2,'Teóricas y escuelas',CE];
   QS=QS.filter(q=>ALLQ||!BASE.has(q.cat)||FOCUS.includes(q.cat));
   QS.forEach(q=>q.id=hash(q.q));
 }

@@ -364,7 +364,7 @@ function gameCard0(){
   <div class="card"><div class="quote" id="fr">${esc(dayFr())}</div><p class="mute" style="margin:8px 0 0">Para Pauli y sus dos hijas. <a href="#" id="otra">Otra frase</a></p></div>`}
 
 G.studied=G.studied||[];
-const NEED={test:['s',3],games:['s',6],mis:['l',2],stats:['l',2],cards:['l',3],exam:['l',4],add:['l',5]};
+const NEED={games:['s',6],mis:['l',2],stats:['l',2],cards:['l',3],exam:['l',4],add:['l',5]};
 const LBL={test:'Test',games:'Juegos',mis:'Misión',stats:'Progreso',cards:'Tarjetas',exam:'Simulacro',add:'Añadir',fails:'Fallos'};
 const nst=()=>G.studied.length;
 function ok1(k){if(k==='home'||k==='theo')return true;if(k==='fails')return nst()>=3&&QS.some(q=>P(q.id).fail);const n=NEED[k];return n?(n[0]==='s'?nst()>=n[1]:level(G.xp)>=n[1]):true}
@@ -679,7 +679,7 @@ const gER=()=>erCine(playER);
 
 /* ===== Navegación ===== */
 let view='home';
-const NAV=[['home','Inicio'],['theo','Estudia'],['mis','Misión'],['games','Juegos'],['test','Test'],['cards','Tarjetas'],['exam','Simulacro'],['fails','Fallos'],['stats','Progreso'],['add','Añadir']];
+const NAV=[['home','Inicio'],['theo','Estudia'],['test','Test'],['mis','Misión'],['games','Juegos'],['cards','Tarjetas'],['exam','Simulacro'],['fails','Fallos'],['stats','Progreso'],['add','Añadir']];
 function go(v,arg){clearInterval(tick);music(false);const vg=$('#vg');if(vg)vg.className='';view=v;render(arg)}
 function renderNav(){$('#nav').innerHTML=NAV.filter(([k])=>unlocked(k)).map(([k,n])=>`<button class="${view===k?'on':''}${k==='theo'?' study':''}" data-v="${k}">${k==='theo'?'📖 ':''}${n}</button>`).join('');
  $('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.v))}
@@ -698,10 +698,10 @@ function home(m){
    <p class="mute">Las teóricas, una a una: foto, escuela, teoría y libro. Llevas <b>${nst()}</b> de ${tot} fichas.</p>
    <button class="btn bigbtn" id="hs">📖 VER LAS TARJETAS</button>
    <p class="mute" style="margin-top:8px">Con flechas ◀ ▶ para avanzar y volver</p>
-   <button class="btn ghost" id="hn" ${nextStudy().length?'':'hidden'}>Solo las 5 que me faltan</button></div>
+   <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn ghost" id="hn" ${nextStudy().length?'':'hidden'}>Solo las 5 que me faltan</button><button class="btn ghost" id="ht" style="padding:8px 14px;font-size:14px">📝 Test</button></div></div>
    <div class="card"><h2>Agrupadas por cosas en común</h2>${GR.map(([t,L])=>`<h3 class="grh">${t}</h3><div class="chips">${L.filter(x=>x[1].length).map(x=>{g.push(x);return`<button class="chip" data-g="${g.length-1}">${esc(x[0])} <span class="mute">${x[1].length}</span></button>`}).join('')}</div>`).join('')}</div>`
    +gameCard()+(lock?`<div class="card"><h2>🔒 Próximo desbloqueo: ${LBL[lock]}</h2><p class="mute">Para abrirlo: ${reqTxt(lock)}.</p></div>`:'');
-  $('#hs').onclick=()=>runTheo(TH,'Todas las tarjetas',1);$('#hn').onclick=()=>runTheo(nextStudy(),'Las que me faltan',1);
+  $('#hs').onclick=()=>runTheo(TH,'Todas las tarjetas',1);$('#hn').onclick=()=>runTheo(nextStudy(),'Las que me faltan',1);$('#ht').onclick=()=>go('test');
   m.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const x=g[b.dataset.g];runTheo(x[1],x[0],1)});
   $('#vi').onclick=()=>intro(0);$('#otra').onclick=e=>{e.preventDefault();$('#fr').textContent=pickFr()}}
 

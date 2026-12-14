@@ -208,7 +208,7 @@ const BANK=[
 
 /* ===== Teóricas: escuelas y paradigmas según el manual del usuario (Tabla 46, Bloque 4) ===== */
 const ESC={N:"Escuela 1 · de las necesidades",I:"Escuela 2 · de la interacción",E:"Escuela 3 · de los efectos deseables",P:"Escuela 4 · de la promoción de la salud",U:"Escuela 5 · del ser humano unitario",C:"Escuela 6 · de Caring"};
-const SCOL={N:'#2563eb',I:'#16a34a',E:'#ea580c',P:'#9333ea',U:'#db2777',C:'#dc2626'},PCOL={C:'#854d0e',I:'#0e7490',T:'#4338ca'};
+const SCHC={N:'#2563eb',I:'#16a34a',E:'#ea580c',P:'#9333ea',U:'#db2777',C:'#dc2626'},PARC={C:'#854d0e',I:'#0e7490',T:'#4338ca'};
 const PAR={C:"Paradigma de la categorización",I:"Paradigma de la integración",T:"Paradigma de la transformación"};
 const TH=[
 {n:"Florence Nightingale",s:null,sx:"Madre de todas las escuelas, por eso no está incluida en ninguna",p:"C",man:1,th:"Teoría del entorno: el entorno saludable es necesario para cuidar y para recuperar la salud. Cinco elementos esenciales: aire puro, agua potable, eliminación de aguas residuales, higiene y luz. Añade ventilación, calidez, dieta y ruido.",b:"Notas sobre enfermería",y:1859,k:"Define la enfermería como algo distinto de la medicina. Tu manual cita 1869, pero la fecha habitual es 1859 (edición de 1860). Controla el entorno física y administrativamente.",m:"Guerra de Crimea · pionera del análisis estadístico · paciente pasivo · enfermera con formación formal"},
@@ -799,8 +799,8 @@ function runTheo(l,title,ord){
     if(flip)return;flip=true;const t=deck[i];if(!G.studied.includes(t.n)){G.studied.push(t.n);gsave();checkUnlocks()}
     $('#fc').style.textAlign='left';
     $('#fc').innerHTML=`<div class="row" style="margin-bottom:10px"><div style="transform:scale(.6);transform-origin:left center;width:${t.n===COMB?150:72}px;height:72px">${avatar(t)}</div><div><b style="font-size:18px">${esc(t.n)}</b></div></div>
-     <div class="expl" style="background:${t.s?SCOL[t.s]:'#64748b'};color:#fff;margin:0 0 6px"><b>Escuela:</b> ${esc(t.s?ESC[t.s]:t.sx)}</div>
-     ${t.p?`<div class="expl" style="background:${PCOL[t.p]};color:#fff;margin:0 0 10px"><b>Paradigma:</b> ${esc(PAR[t.p].replace('Paradigma de la ','').replace('Paradigma de ',''))}</div>`:''}
+     <div class="expl" style="background:${t.s?SCHC[t.s]:'#64748b'};color:#fff;margin:0 0 6px"><b>Escuela:</b> ${esc(t.s?ESC[t.s]:t.sx)}</div>
+     ${t.p?`<div class="expl" style="background:${PARC[t.p]};color:#fff;margin:0 0 10px"><b>Paradigma:</b> ${esc(PAR[t.p].replace('Paradigma de la ','').replace('Paradigma de ',''))}</div>`:''}
      ${t.man?'':'<span class="tag">De otras fuentes: no está en tu manual</span>'}
      <p style="margin:6px 0"><b>Teoría principal:</b> ${esc(t.th)}</p>
      ${t.b?`<p style="margin:6px 0"><b>Obra de referencia:</b> <i>${esc(t.b)}</i>${t.y?' ('+t.y+')':''}</p>`:''}

@@ -105,7 +105,7 @@ td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
 .ecg{animation:ecgk 1s linear infinite}
 @keyframes dripk{0%{transform:translateY(0);opacity:1}100%{transform:translateY(34px);opacity:0}}
 .drip{animation:dripk 1s linear infinite;transform-box:fill-box}
-.studycard{border:2px solid var(--acc)}#nav button.study{font-weight:700;border-color:var(--acc)}.bigbtn{width:100%;font-size:22px;padding:22px 12px;margin-top:6px}.grh{margin:12px 0 6px;font-size:14px;color:var(--mute)}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{padding:9px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}.arrows{margin:12px 0;gap:8px}.arrows .btn{flex:1;font-size:17px;padding:14px}.qqf{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:4px;color:var(--ink);font:inherit;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}.qqf.off{opacity:.18;filter:grayscale(1)}.qqf.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}.chip:disabled{opacity:.35}</style>
+#mp{position:relative;height:calc(100vh - 215px);min-height:420px;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#f8faf9;touch-action:none;cursor:grab;user-select:none}#mw{position:absolute;left:0;top:0;transform-origin:0 0}.mc{position:absolute;border:5px dashed;border-radius:50%}.mt{position:absolute;top:-44px;left:-60px;right:-60px;text-align:center;font-weight:800;font-size:30px}.mn{position:absolute;width:96px;cursor:pointer}.mr{width:96px;height:96px;border:6px solid;border-radius:50%;overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}.mi{font-size:36px;font-weight:800;color:#1d2b2a}.ml{position:absolute;left:-34px;right:-34px;top:102px;text-align:center;font-size:19px;font-weight:700;line-height:1.15;color:#1d2b2a}#mlg{position:absolute;left:8px;top:8px;background:rgba(255,255,255,.92);color:#1d2b2a;border-radius:8px;padding:6px 10px;font-size:12px;line-height:1.5}#mctl{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px}#mctl .btn{padding:8px 14px;font-size:20px}.hl{text-decoration:underline;text-decoration-color:#f59e0b;text-decoration-thickness:3px;text-underline-offset:3px;font-weight:700}.studycard{border:2px solid var(--acc)}#nav button.study{font-weight:700;border-color:var(--acc)}.bigbtn{width:100%;font-size:22px;padding:22px 12px;margin-top:6px}.grh{margin:12px 0 6px;font-size:14px;color:var(--mute)}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{padding:9px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}.arrows{margin:12px 0;gap:8px}.arrows .btn{flex:1;font-size:17px;padding:14px}.qqf{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:4px;color:var(--ink);font:inherit;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}.qqf.off{opacity:.18;filter:grayscale(1)}.qqf.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}.chip:disabled{opacity:.35}</style>
 </head>
 <body>
 <div class="wrap">
@@ -211,42 +211,49 @@ const ESC={N:"Escuela 1 · de las necesidades",I:"Escuela 2 · de la interacció
 const SCHC={N:'#2563eb',I:'#16a34a',E:'#ea580c',P:'#9333ea',U:'#db2777',C:'#dc2626'},PARC={C:'#854d0e',I:'#0e7490',T:'#4338ca'};
 const PAR={C:"Paradigma de la categorización",I:"Paradigma de la integración",T:"Paradigma de la transformación"};
 const TH=[
-{n:"Florence Nightingale",s:null,sx:"Madre de todas las escuelas, por eso no está incluida en ninguna",p:"C",man:1,th:"Teoría del entorno: el entorno saludable es necesario para cuidar y para recuperar la salud. Cinco elementos esenciales: aire puro, agua potable, eliminación de aguas residuales, higiene y luz. Añade ventilación, calidez, dieta y ruido.",b:"Notas sobre enfermería",y:1859,k:"Define la enfermería como algo distinto de la medicina. Tu manual cita 1869, pero la fecha habitual es 1859 (edición de 1860). Controla el entorno física y administrativamente.",m:"Guerra de Crimea · pionera del análisis estadístico · paciente pasivo · enfermera con formación formal"},
-{n:"Virginia Henderson",s:"N",p:"I",man:1,th:"Modelo de la independencia: 14 necesidades humanas fundamentales. La enfermera ayuda a conservar o recuperar la independencia como sustituta, ayudante o compañera.",b:"Basic Principles of Nursing Care",y:1960,k:"Tres libros: Textbook of the Principles and Practice of Nursing (1955), Basic Principles of Nursing Care (1960) y The Nature of Nursing (1966). Dependencia = falta de fuerza, voluntad o conocimientos.",m:"VIRGINIA HENDERSON = 14 letras"},
-{n:"Faye Glenn Abdellah",s:"N",p:"I",man:1,th:"21 problemas de enfermería, a partir de las 14 necesidades de Henderson y de una revisión de estudios. Determina las necesidades de servicios de enfermería centrados en el paciente.",b:"Patient-Centered Approaches to Nursing",y:1960,k:"Tipología de problemas del paciente.",m:"FAYE GLENN ABDELLAH = 21 letras"},
-{n:"Dorothea Orem",s:"N",p:"I",man:1,th:"Teoría del déficit de autocuidado (TEDA), compuesta por cuatro teorías: autocuidado, cuidado dependiente, déficit de autocuidado y sistemas enfermeros (compensación total, parcial y apoyo educativo).",b:"Nursing: Concepts of Practice",y:1971,k:"Requisitos de autocuidado: universales, del desarrollo y de desviación de la salud. Cinco formas de ayuda: actuar por, ofrecer un entorno, apoyar, orientar y enseñar.",m:"Monja fumada · TEDA"},
-{n:"Hildegard Peplau",s:"I",p:"I",man:1,th:"Teoría de las relaciones interpersonales, con cuatro fases: orientación, identificación, explotación (aprovechamiento) y resolución.",b:"Relaciones interpersonales en enfermería",y:1952,k:"Gran aportación a la salud mental. Roles: extraña-desconocida, persona de recursos, docente, sustituta y asesora-consejera.",m:"People"},
-{n:"Ida Jean Orlando",s:"I",p:"I",man:1,th:"Teoría del proceso deliberativo de enfermería. Componentes: la conducta del paciente, la reacción de la enfermera y la actuación de la enfermera.",b:"The Dynamic Nurse-Patient Relationship",y:1961,k:"Wiedenbach siguió su teoría del proceso deliberativo."},
-{n:"Ernestine Wiedenbach",s:"I",p:"I",man:1,th:"El útil arte de la enfermería clínica. Cuatro elementos: filosofía, propósito, práctica y arte. Propone 4 pasos para identificar la necesidad de ayuda del paciente.",b:"Clinical Nursing: A Helping Art",y:1964,k:"Destacó en el área materno-infantil. Enfoque deliberativo, no automático."},
-{n:"Lydia Hall",s:"I",p:"I",man:1,th:"Modelo de esencia, cuidado y curación (core, care, cure). Tres círculos intersectados: cuidado, esencia y curación.",b:null,y:1964,k:"El círculo del cuidado es el de las funciones de la enfermera; el de la curación, el del proceso de enfermedad. Los círculos cambian de tamaño según la fase del paciente."},
-{n:"Joyce Travelbee",s:"I",p:"I",man:1,th:"Modelo de relaciones entre seres humanos: ayudar a una persona, familia o comunidad a prevenir o afrontar la enfermedad y el sufrimiento y a encontrarles sentido.",b:"Interpersonal Aspects of Nursing",y:1966,k:"Fases: encuentro original, identidades emergentes, empatía, simpatía y rapport. Tu manual menciona la «negentropía»."},
-{n:"Imogene King",s:"I",p:"I",man:1,th:"Teoría de la consecución de objetivos (metas). Sistemas personal, interpersonal y social; énfasis en la interacción enfermera-paciente.",b:"Toward a Theory for Nursing",y:1971,k:"Identificó dos métodos para desarrollar la teoría: una teoría se puede desarrollar con estudios y a partir de la investigación."},
-{n:"Callista Roy",s:"E",p:"I",man:1,th:"Modelo de la adaptación con cuatro modos: fisiológico, autoconcepto (autoimagen), función del rol e interdependencia. Estímulos focales, contextuales y residuales.",b:"Introduction to Nursing: An Adaptation Model",y:1976,k:"Hermana de San José de Carondelet (congregación). Fisiológico: 5 necesidades básicas y 4 reguladoras.",m:"Monja mala trauma · «A residir con focas» (residuales, contextuales, focales)"},
-{n:"Betty Neuman",s:"E",p:"I",man:1,th:"Modelo de sistemas: sistema abierto con línea flexible de defensa, línea normal de defensa y líneas de resistencia. Tres niveles de prevención y reconstitución.",b:"The Neuman Systems Model",y:1982,k:"Basado en la teoría general de sistemas y en el estrés de Selye. Responde a los estresores."},
-{n:"Dorothy E. Johnson",s:"E",p:"I",man:1,th:"Modelo del sistema conductual: la enfermería contribuye a un funcionamiento conductual eficaz del paciente antes, durante y después de la enfermedad.",b:"The Behavioral System Model for Nursing",y:1980,k:"Equilibrio y estabilidad conductual."},
-{n:"Myra Estrin Levine",s:"E",p:"I",man:1,th:"Modelo de la conservación: promover la adaptación y mantener la integridad con cuatro principios de conservación: energía, integridad estructural, integridad personal e integridad social.",b:"Introduction to Clinical Nursing",y:1969,k:"Su libro más famoso es Introduction to Clinical Nursing."},
-{n:"Nancy Roper, Winifred Logan y Alison Tierney",s:"E",p:"I",man:1,th:"Un modelo de enfermería basado en un modelo de la vida: actividades de la vida diaria (AV) y continuo de dependencia-independencia a lo largo de la vida.",b:"The Elements of Nursing",y:1980,k:"Factores biológicos, psicológicos, socioculturales, ambientales y político-económicos."},
-{n:"Nola Pender",s:"P",p:"I",man:1,th:"Modelo de promoción de la salud (MPS): explica por qué las personas adoptan conductas saludables.",b:"Health Promotion in Nursing Practice",y:1982,k:"Similar al modelo de creencias en salud (Becker, 1974), pero sin el miedo ni la amenaza como motivación para la conducta."},
-{n:"Martha Rogers",s:"U",p:"T",man:1,th:"Modelo de los seres humanos unitarios: la persona es un campo de energía dinámico, irreductible e infinito, más que la suma de sus partes.",b:"An Introduction to the Theoretical Basis of Nursing",y:1970,k:"Salud como armonía de la persona con su entorno.",m:"Princesa del universo"},
-{n:"Jean Watson",s:"C",p:"T",man:1,th:"Filosofía y teoría del cuidado transpersonal. El cuidado es un proceso intersubjetivo y una necesidad humana que incorpora la espiritualidad.",b:"Nursing: The Philosophy and Science of Caring",y:1979,k:"Diez factores de cuidado (después procesos caritas)."},
-{n:"Madeleine Leininger",s:"C",p:"T",man:1,th:"Teoría de la diversidad y universalidad de los cuidados culturales, con el modelo del sol naciente. Tres formas de actuación: preservación o mantenimiento, acomodación o negociación, y remodelación o reestructuración.",b:"Culture Care Diversity and Universality",y:1991,k:"Fundadora de la enfermería transcultural.",m:"Ninja · sol naciente"},
-{n:"Patricia Benner",s:"C",p:"T",man:1,th:"Clasificación de la profesionalización en enfermería: de novata a experta, con cinco niveles: principiante, principiante avanzada, competente, eficiente y experta.",b:"From Novice to Expert",y:1984,k:"Formación por competencias que se especializa en un área determinada."},
-{n:"Barbara Riegel",s:null,sx:"Teoría de rango medio (no pertenece a una escuela)",p:null,man:1,th:"Teoría de rango medio del autocuidado de las enfermedades crónicas.",b:null,y:null,k:"Útil en los cuidados de pacientes crónicos."},
-{n:"Afaf Ibrahim Meleis",s:null,sx:"Teoría de rango medio (no pertenece a una escuela)",p:null,man:1,th:"Teoría de transiciones: acompaña a la persona en los cambios vitales o de salud para lograr transiciones saludables.",b:"Theoretical Nursing: Development and Progress",y:1985,k:"La suplementación del rol busca facilitar una adaptación adecuada."},
-{n:"Margaret Newman",s:"U",p:"T",man:0,th:"La salud como expansión de la conciencia.",b:"Health as Expanding Consciousness",y:1986,k:"Enfermedad y salud son manifestaciones del mismo patrón."},
-{n:"Rosemarie Rizzo Parse",s:"U",p:"T",man:0,th:"Teoría del devenir humano (Man-Living-Health).",b:"Man-Living-Health: A Theory of Nursing",y:1981,k:"Estar presente de forma genuina con la persona."},
-{n:"Marjory Gordon",s:null,sx:"No es una escuela: es un método de valoración",p:null,man:0,th:"Valoración por 11 patrones funcionales de salud.",b:"Nursing Diagnosis: Process and Application",y:1982,k:"Base del formato PES de los diagnósticos."},
-{n:"Katharine Kolcaba",s:null,sx:"Teoría de rango medio (no pertenece a una escuela)",p:null,man:0,th:"Teoría del confort: alivio, tranquilidad y trascendencia en los contextos físico, psicoespiritual, social y ambiental.",b:"Comfort Theory and Practice",y:2003,k:"Muy citada en cuidados paliativos y hospitalarios."},
-{n:"Kristen Swanson",s:null,sx:"Teoría de rango medio (no pertenece a una escuela)",p:null,man:0,th:"Teoría de los cuidados con cinco procesos: conocer, estar con, hacer por, posibilitar y mantener las creencias.",b:null,y:1991,k:"Nació de estudios sobre pérdidas perinatales."},
-{n:"Ramona Mercer",s:null,sx:"Teoría de rango medio (no pertenece a una escuela)",p:null,man:0,th:"Adopción del rol maternal, hasta llegar a la identidad materna.",b:"First-Time Motherhood: Experiences from Teens to Forties",y:1986,k:"Muy relevante para la especialidad de matrona."}
+{n:"Florence Nightingale",s:null,sx:"Madre de todas las escuelas, por eso no está incluida en ninguna",p:"C",man:1,th:"Teoría del **entorno**: un entorno saludable es necesario para cuidar y recuperar la salud. **Cinco elementos esenciales: aire puro, agua potable, eliminación de aguas residuales, higiene y luz.** Añade ventilación, calidez, dieta y ruido.",b:"Notas sobre enfermería",y:1859,k:"Define la **enfermería como algo distinto de la medicina**. Primera edición en 1859 (edición de 1860). La enfermera controla el entorno física y administrativamente.",m:"Guerra de Crimea · pionera del análisis estadístico · paciente pasivo · enfermera con formación formal"},
+{n:"Virginia Henderson",s:"N",p:"I",man:1,th:"Modelo de la **independencia**: **14 necesidades humanas fundamentales**. La enfermera ayuda a conservar o recuperar la independencia como **sustituta, ayudante o compañera**.",b:"Basic Principles of Nursing Care",y:1960,k:"Tres libros: Textbook of the Principles and Practice of Nursing (1955), **Basic Principles of Nursing Care (1960)** y The Nature of Nursing (1966). Dependencia = falta de fuerza, voluntad o conocimientos.",m:"14 necesidades · VIRGINIA HENDERSON tiene 17 letras"},
+{n:"Faye Glenn Abdellah",s:"N",p:"I",man:1,th:"**21 problemas de enfermería**, a partir de las 14 necesidades de Henderson y de una revisión de estudios. Determina las necesidades de servicios de enfermería **centrados en el paciente**.",b:"Patient-Centered Approaches to Nursing",y:1960,k:"Tipología de problemas del paciente.",m:"21 problemas · FAYE GLENN ABDELLAH tiene 17 letras"},
+{n:"Dorothea Orem",s:"N",p:"I",man:1,th:"**Teoría del déficit de autocuidado (TEDA)**, compuesta por cuatro teorías: autocuidado, cuidado dependiente, déficit de autocuidado y **sistemas enfermeros (compensación total, parcial y apoyo educativo)**.",b:"Nursing: Concepts of Practice",y:1971,k:"**Requisitos de autocuidado: universales, del desarrollo y de desviación de la salud.** Cinco formas de ayuda: actuar por, ofrecer un entorno, apoyar, orientar y enseñar.",m:"Monja fumada · TEDA"},
+{n:"Hildegard Peplau",s:"I",p:"I",man:1,th:"Teoría de las **relaciones interpersonales**, con cuatro fases: **orientación, identificación, explotación (aprovechamiento) y resolución.**",b:"Interpersonal Relations in Nursing",y:1952,k:"Gran aportación a la **salud mental**. Seis roles: extraña-desconocida, persona de recursos, docente, líder, sustituta y asesora-consejera.",m:"People"},
+{n:"Ida Jean Orlando",s:"I",p:"I",man:1,th:"Teoría del **proceso deliberativo** de enfermería. Componentes: la conducta del paciente, la reacción de la enfermera y la actuación de la enfermera.",b:"The Dynamic Nurse-Patient Relationship",y:1961,k:"Enfoque **deliberativo**, no automático."},
+{n:"Ernestine Wiedenbach",s:"I",p:"I",man:1,th:"**El útil arte de la enfermería clínica.** Cuatro elementos: **filosofía, propósito, práctica y arte.** La práctica se desarrolla en cuatro pasos: **identificar la necesidad de ayuda, dar la ayuda, validar que fue la necesaria y coordinar ayuda y recursos.**",b:"Clinical Nursing: A Helping Art",y:1964,k:"Destacó en el área **materno-infantil**."},
+{n:"Lydia Hall",s:"I",p:"I",man:1,th:"Modelo de **esencia, cuidado y curación (core, care, cure)**. Tres círculos que se solapan: cuidado, esencia y curación.",b:"Nursing: What Is It? (artículo, The Canadian Nurse)",y:1964,k:"**El círculo del cuidado es el propio de la enfermera**; el de la curación, el del proceso de enfermedad. Los círculos cambian de tamaño según la fase del paciente. Desarrolló su modelo en el Loeb Center (1963)."},
+{n:"Joyce Travelbee",s:"I",p:"I",man:1,th:"Modelo de **relaciones entre seres humanos**: ayudar a una persona, familia o comunidad a prevenir o afrontar la enfermedad y el sufrimiento y a encontrarles sentido.",b:"Interpersonal Aspects of Nursing",y:1966,k:"**Cinco fases: encuentro original, identidades emergentes, empatía, simpatía y rapport.**"},
+{n:"Imogene King",s:"I",p:"I",man:1,th:"Teoría de la **consecución de objetivos (metas)**. **Sistemas personal, interpersonal y social**; énfasis en la interacción enfermera-paciente.",b:"Toward a Theory for Nursing",y:1971,k:"El marco conceptual es de 1971; la **teoría de consecución de objetivos** se presenta en A Theory for Nursing (1981)."},
+{n:"Callista Roy",s:"E",p:"I",man:1,th:"**Modelo de la adaptación** con cuatro modos: **fisiológico, autoconcepto (autoimagen), función del rol e interdependencia.** Estímulos **focales, contextuales y residuales**.",b:"Introduction to Nursing: An Adaptation Model",y:1976,k:"Hermana de San José de Carondelet (congregación). Fisiológico: 5 necesidades básicas y 4 procesos complejos.",m:"Monja mala trauma · «A residir con focas» (residuales, contextuales, focales)"},
+{n:"Betty Neuman",s:"E",p:"I",man:1,th:"**Modelo de sistemas**: sistema abierto con **línea flexible de defensa, línea normal de defensa y líneas de resistencia.** Tres niveles de prevención y reconstitución.",b:"The Neuman Systems Model: Application to Nursing Education and Practice",y:1982,k:"Primera publicación en 1972 (Neuman y Young, Nursing Research); libro en 1982. Basado en la teoría general de sistemas y en el estrés de Selye. Responde a los **estresores**."},
+{n:"Dorothy E. Johnson",s:"E",p:"I",man:1,th:"**Modelo del sistema conductual**: la enfermería contribuye a un funcionamiento conductual eficaz del paciente antes, durante y después de la enfermedad.",b:"The Behavioral System Model for Nursing (capítulo en Riehl y Roy)",y:1980,k:"**Equilibrio y estabilidad conductual.**"},
+{n:"Myra Estrin Levine",s:"E",p:"I",man:1,th:"**Modelo de la conservación**: promover la adaptación y mantener la integridad con **cuatro principios: energía, integridad estructural, integridad personal e integridad social.**",b:"Introduction to Clinical Nursing",y:1969,k:"Su libro más conocido es Introduction to Clinical Nursing."},
+{n:"Nancy Roper, Winifred Logan y Alison Tierney",s:"E",p:"I",man:1,th:"Un modelo de enfermería basado en un **modelo de la vida**: **12 actividades de la vida diaria** y **continuo de dependencia-independencia** a lo largo de la vida.",b:"The Elements of Nursing",y:1980,k:"Factores biológicos, psicológicos, socioculturales, ambientales y político-económicos. Parte del trabajo de Henderson; muy usado en el Reino Unido."},
+{n:"Nola Pender",s:"P",p:"I",man:1,th:"**Modelo de promoción de la salud (MPS)**: explica por qué las personas adoptan conductas saludables.",b:"Health Promotion in Nursing Practice",y:1982,k:"Similar al modelo de creencias en salud (Becker, 1974), pero **sin el miedo ni la amenaza** como motivación para la conducta."},
+{n:"Martha Rogers",s:"U",p:"T",man:1,th:"Modelo de los **seres humanos unitarios**: la persona es un **campo de energía** dinámico, irreductible e infinito, más que la suma de sus partes.",b:"An Introduction to the Theoretical Basis of Nursing",y:1970,k:"**Salud como armonía de la persona con su entorno.**",m:"Princesa del universo"},
+{n:"Margaret Newman",s:"U",p:"T",man:0,th:"**La salud como expansión de la conciencia.**",b:"Health as Expanding Consciousness",y:1986,k:"Enfermedad y salud son manifestaciones del **mismo patrón**."},
+{n:"Rosemarie Rizzo Parse",s:"U",p:"T",man:0,th:"**Teoría del devenir humano** (Man-Living-Health).",b:"Man-Living-Health: A Theory of Nursing",y:1981,k:"**Estar presente de forma genuina** con la persona."},
+{n:"Jean Watson",s:"C",p:"T",man:1,th:"Filosofía y teoría del **cuidado transpersonal**. El cuidado es un proceso intersubjetivo y una necesidad humana que incorpora la **espiritualidad**.",b:"Nursing: The Philosophy and Science of Caring",y:1979,k:"**Diez factores de cuidado** (después procesos caritas)."},
+{n:"Madeleine Leininger",s:"C",p:"T",man:1,th:"Teoría de la **diversidad y universalidad de los cuidados culturales**, con el **modelo del sol naciente**. Tres formas de actuación: **preservación o mantenimiento, acomodación o negociación, y remodelación o reestructuración.**",b:"Culture Care Diversity and Universality",y:1991,k:"Fundadora de la **enfermería transcultural**.",m:"Ninja · sol naciente"},
+{n:"Patricia Benner",s:"C",p:"T",man:1,th:"Clasificación de la profesionalización en enfermería: **de principiante (novata) a experta**, con cinco niveles: **principiante, principiante avanzada, competente, eficiente y experta.**",b:"From Novice to Expert",y:1984,k:"Formación por competencias que se especializa en un área determinada."},
+{n:"Barbara Riegel",s:null,sx:"Teoría de rango medio (no pertenece a una escuela)",p:null,man:1,th:"Teoría de rango medio del **autocuidado de las enfermedades crónicas**: mantenimiento, monitorización y manejo del autocuidado.",b:"A Middle-Range Theory of Self-Care of Chronic Illness",y:2012,k:"Escrita con Jaarsma y Strömberg. **Útil en los cuidados de pacientes crónicos.**"},
+{n:"Afaf Ibrahim Meleis",s:null,sx:"Teoría de rango medio (no pertenece a una escuela)",p:null,man:1,th:"**Teoría de transiciones**: acompaña a la persona en los cambios vitales o de salud para lograr transiciones saludables.",b:"Theoretical Nursing: Development and Progress",y:1985,k:"La **suplementación del rol** busca facilitar una adaptación adecuada."},
+{n:"Marjory Gordon",s:null,sx:"No es una escuela: es un método de valoración",p:null,man:0,th:"Valoración por **11 patrones funcionales de salud.**",b:"Nursing Diagnosis: Process and Application",y:1982,k:"Base del **formato PES** de los diagnósticos."},
+{n:"Katharine Kolcaba",s:null,sx:"Teoría de rango medio (no pertenece a una escuela)",p:null,man:0,th:"**Teoría del confort**: alivio, tranquilidad y trascendencia en los contextos físico, psicoespiritual, social y ambiental.",b:"Comfort Theory and Practice: A Vision for Holistic Health Care and Research",y:2003,k:"Muy citada en cuidados paliativos y hospitalarios."},
+{n:"Kristen Swanson",s:null,sx:"Teoría de rango medio (no pertenece a una escuela)",p:null,man:0,th:"**Teoría de los cuidados** con cinco procesos: **conocer, estar con, hacer por, posibilitar y mantener las creencias.**",b:"Empirical development of a middle range theory of caring (artículo, Nursing Research, 1991)",y:1991,k:"Nació de estudios sobre pérdidas perinatales."},
+{n:"Ramona Mercer",s:null,sx:"Teoría de rango medio (no pertenece a una escuela)",p:null,man:0,th:"**Logro del rol maternal (maternal role attainment)**, hasta llegar a la identidad materna.",b:"First-Time Motherhood: Experiences from Teens to Forties",y:1986,k:"Muy relevante para la especialidad de matrona."},
+{n:"Evelyn Adam",s:null,sx:"Modelo conceptual derivado del de Henderson (no pertenece a una escuela)",p:null,man:0,th:"**Modelo conceptual canadiense** que parte de las **14 necesidades de Henderson**: la enfermería busca la **independencia** de la persona.",b:"Être infirmière (To Be a Nurse)",y:1980,k:"En el EIR aparece como **opción distractora** (p. ej. en la pregunta sobre cuidados transculturales, 2025)."},
+{n:"Lillian Wald",s:null,sx:"Pionera de la salud pública (no pertenece a una escuela)",p:null,man:0,th:"Pionera de la **enfermería de salud pública**: acuña el término **«enfermera de salud pública»** para trabajar con inmigrantes pobres.",b:"Henry Street Settlement (1893)",y:1893,k:"Pregunta histórica del EIR 2024: la respuesta correcta es **Wald**."},
+{n:"Rosamaría Alberdi Castell",s:null,sx:"Referente española (no es una escuela)",p:null,man:0,es:1,th:"Profesora de enfermería (Universidad de las Islas Baleares). Clasifica los modelos por **tendencias: naturalista, de suplencia o ayuda y de interrelación.**",b:null,y:null,k:"Referente española en **teorías y modelos**, identidad y política enfermera. Doctora honoris causa por la Universidad de Murcia (2016)."},
+{n:"Carmen Domínguez Alcón",s:null,sx:"Referente española (no es una escuela)",p:null,man:0,es:1,th:"Socióloga de la enfermería. Estudia la **historia y la sociología de la profesión enfermera** y el valor social del cuidado en España.",b:"Los cuidados y la profesión enfermera en España",y:1986,k:"Profesora de la Universidad de Barcelona. **Referente del análisis sociológico de los cuidados.**"},
+{n:"María Teresa Luis Rodrigo",s:null,sx:"Referente española (no es una escuela)",p:null,man:0,es:1,th:"Adapta al contexto español los **diagnósticos enfermeros NANDA**, con revisión crítica y guía práctica.",b:"Los diagnósticos enfermeros: revisión crítica y guía práctica",y:null,k:"Su libro llegó a la **9.ª edición** (Elsevier, 2013). **Referente en metodología y lenguaje enfermero en España.**"}
 ];
+const SORD={N:1,I:2,E:3,P:4,U:5,C:6},rk=t=>t.n==='Florence Nightingale'?0:t.s?SORD[t.s]:t.es?9:8;
+TH.sort((a,b)=>rk(a)-rk(b));
 const BOOKS=TH.map(t=>t.b).filter(Boolean);
 function theorQs(){
   const out=[],C="Teóricas y escuelas";const schools=Object.values(ESC),pars=Object.values(PAR);
-  TH.forEach(t=>{
-    if(t.s){const c=ESC[t.s];out.push({cat:C,q:`¿A qué escuela pertenece ${t.n} según tu manual?`,opts:[c,...shuf(schools.filter(x=>x!==c)).slice(0,3)],ex:`${t.n}: ${c}. ${t.th}`})}
+  TH.map(t=>({...t,th:pl(t.th),k:pl(t.k)})).forEach(t=>{
+    if(t.s){const c=ESC[t.s];out.push({cat:C,q:`¿A qué escuela pertenece ${t.n}?`,opts:[c,...shuf(schools.filter(x=>x!==c)).slice(0,3)],ex:`${t.n}: ${c}. ${t.th}`})}
     if(t.n==='Florence Nightingale')out.push({cat:C,q:"¿A qué escuela pertenece Nightingale?",opts:["A ninguna: es la madre de todas las escuelas",...shuf(schools).slice(0,3)],ex:"Se considera la madre de todas las escuelas y por eso no se incluye en ninguna."});
-    if(t.p){const c=PAR[t.p];out.push({cat:C,q:`¿A qué paradigma pertenece ${t.n} según tu manual?`,opts:[c,...pars.filter(x=>x!==c)],ex:`${t.n}: ${c}.`})}
+    if(t.p){const c=PAR[t.p];out.push({cat:C,q:`¿A qué paradigma pertenece ${t.n}?`,opts:[c,...pars.filter(x=>x!==c)],ex:`${t.n}: ${c}.`})}
     if(t.n!==COMB){const nm=TH.flatMap(x=>x.n===COMB?COMBN:[x.n]).filter(x=>x!==t.n);
       out.push({cat:C,q:`¿De qué autora es esta teoría? «${t.th}»`,opts:[t.n,...shuf(nm).slice(0,3)],ex:`${t.n}. ${t.k}`});
       if(t.b)out.push({cat:C,q:`¿Quién es la autora de la obra «${t.b}»?`,opts:[t.n,...shuf(nm).slice(0,3)],ex:`${t.n}: ${t.b}${t.y?' ('+t.y+')':''}.`})}
@@ -258,6 +265,7 @@ const photos=()=>store.get('eir_photos',{});
 /* ===== Utilidades ===== */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pl=s=>String(s).replace(/\*\*/g,''),hl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<u class="hl">$1</u>');
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return 'q'+(h>>>0).toString(36)};
 let mem={};
@@ -568,7 +576,7 @@ function gWho(){
   function pick(o,b,t){
     const good=o.n===t.n;if(good)ok++;const r=award(good);xp+=r.gain;
     document.querySelectorAll('#o .opt').forEach(x=>{x.disabled=true;if(x.textContent===t.n)x.classList.add('ok')});if(!good)b.classList.add('ko');
-    $('#fb').innerHTML=`<div class="expl" style="text-align:left"><b>${esc(t.n)}</b><br>${esc(schoolOf(t))}${t.p?' · '+esc(PAR[t.p]):''}<br>${esc(t.th)}${t.b?'<br><i>'+esc(t.b)+'</i>':''}</div><button class="btn" id="nx">${i+1<R.length?'Siguiente':'Terminar'}</button>`;
+    $('#fb').innerHTML=`<div class="expl" style="text-align:left"><b>${esc(t.n)}</b><br>${esc(schoolOf(t))}${t.p?' · '+esc(PAR[t.p]):''}<br>${esc(pl(t.th))}${t.b?'<br><i>'+esc(t.b)+'</i>':''}</div><button class="btn" id="nx">${i+1<R.length?'Siguiente':'Terminar'}</button>`;
     $('#nx').onclick=()=>{i++;i<R.length?show():gEnd('¿Quién es? completado',`<p>${ok} de ${R.length} aciertos.</p>`,15,gWho)}}
   show()}
 function gPairs(){
@@ -680,29 +688,29 @@ const gER=()=>erCine(playER);
 
 /* ===== Navegación ===== */
 let view='home';
-const NAV=[['home','Inicio'],['theo','Estudia'],['test','Test'],['mis','Misión'],['games','Juegos'],['cards','Tarjetas'],['exam','Simulacro'],['fails','Fallos'],['stats','Progreso'],['add','Añadir']];
+const NAV=[['home','Inicio'],['theo','Estudia'],['test','Test'],['map','Mapa'],['mis','Misión'],['games','Juegos'],['cards','Tarjetas'],['exam','Simulacro'],['fails','Fallos'],['stats','Progreso'],['add','Añadir']];
 function go(v,arg){clearInterval(tick);music(false);const vg=$('#vg');if(vg)vg.className='';view=v;render(arg)}
 function renderNav(){$('#nav').innerHTML=NAV.filter(([k])=>unlocked(k)).map(([k,n])=>`<button class="${view===k?'on':''}${k==='theo'?' study':''}" data-v="${k}">${k==='theo'?'📖 ':''}${n}</button>`).join('');
  $('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.v))}
 function render(arg){renderNav();const m=$('#main');
- const fn={home,mis:misPick,games:gamesMenu,theo:theoPick,test:pickTopic,cards:pickCards,exam:examStart,fails:fails,stats,add}[view];fn(m,arg);
+ const fn={home,map:mapView,mis:misPick,games:gamesMenu,theo:theoPick,test:pickTopic,cards:pickCards,exam:examStart,fails:fails,stats,add}[view];fn(m,arg);
  const tot=QS.length,seen=QS.filter(q=>P(q.id).s>0).length;$('#topinfo').textContent=`Nv ${level(G.xp)} · ${G.xp} XP`;window.scrollTo(0,0)}
 
 /* ===== Inicio ===== */
 function home(m){
   const tot=TH.length,lock=Object.keys(NEED).filter(k=>!unlocked(k)).sort((x,y)=>(NEED[x][0]==='s'?0:1)-(NEED[y][0]==='s'?0:1)||NEED[x][1]-NEED[y][1])[0];
-  const GR=[['Por escuela',Object.keys(ESC).map(k=>[ESC[k],TH.filter(t=>t.s===k)]).concat([['Sin escuela (Nightingale y rango medio)',TH.filter(t=>!t.s)]])],
+  const GR=[['Por escuela',Object.keys(ESC).map(k=>[ESC[k],TH.filter(t=>t.s===k)]).concat([['Sin escuela (Nightingale, rango medio y españolas)',TH.filter(t=>!t.s)]])],
    ['Por paradigma',Object.keys(PAR).map(k=>[PAR[k],TH.filter(t=>t.p===k)])],
-   ['Por origen',[['Las de tu manual',TH.filter(t=>t.man)],['De otras fuentes',TH.filter(t=>!t.man)]]]];
+   ];
   const g=[];
   m.innerHTML=`<div class="card studycard" style="text-align:center"><h2>⭐ ESTUDIA ESTO</h2>
    <p class="mute">Las teóricas, una a una: foto, escuela, teoría y libro. Llevas <b>${nst()}</b> de ${tot} fichas.</p>
    <button class="btn bigbtn" id="hs">📖 VER LAS TARJETAS</button>
    <p class="mute" style="margin-top:8px">Con flechas ◀ ▶ para avanzar y volver</p>
-   <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn ghost" id="hn" ${nextStudy().length?'':'hidden'}>Solo las 5 que me faltan</button><button class="btn ghost" id="ht" style="padding:8px 14px;font-size:14px">📝 Test</button></div></div>
+   <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn ghost" id="hn" ${nextStudy().length?'':'hidden'}>Solo las 5 que me faltan</button><button class="btn ghost" id="ht" style="padding:8px 14px;font-size:14px">📝 Test</button><button class="btn ghost" id="hm" style="padding:8px 14px;font-size:14px">🗺️ Mapa</button></div></div>
    <div class="card"><h2>Agrupadas por cosas en común</h2>${GR.map(([t,L])=>`<h3 class="grh">${t}</h3><div class="chips">${L.filter(x=>x[1].length).map(x=>{g.push(x);return`<button class="chip" data-g="${g.length-1}">${esc(x[0])} <span class="mute">${x[1].length}</span></button>`}).join('')}</div>`).join('')}</div>`
    +gameCard()+(lock?`<div class="card"><h2>🔒 Próximo desbloqueo: ${LBL[lock]}</h2><p class="mute">Para abrirlo: ${reqTxt(lock)}.</p></div>`:'');
-  $('#hs').onclick=()=>runTheo(TH,'Todas las tarjetas',1);$('#hn').onclick=()=>runTheo(nextStudy(),'Las que me faltan',1);$('#ht').onclick=()=>go('test');
+  $('#hs').onclick=()=>runTheo(TH,'Todas las tarjetas',1);$('#hn').onclick=()=>runTheo(nextStudy(),'Las que me faltan',1);$('#ht').onclick=()=>go('test');$('#hm').onclick=()=>go('map');
   m.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const x=g[b.dataset.g];runTheo(x[1],x[0],1)});
   $('#vi').onclick=()=>intro(0);$('#otra').onclick=e=>{e.preventDefault();$('#fr').textContent=pickFr()}}
 
@@ -760,7 +768,7 @@ function runCards(l,title){
 
 /* ===== Teóricas (flashcards con escuela) ===== */
 function theoPick(m){
-  m.innerHTML=`<div class="card"><h2>Teóricas por escuela</h2><p class="mute">Cada tarjeta muestra a la autora y, al girarla, su escuela, su teoría principal y su obra de referencia. Escuelas y paradigmas siguen tu manual (Tabla 46). Las autoras de otras fuentes van marcadas.</p></div><div class="grid" id="g"></div>`;
+  m.innerHTML=`<div class="card"><h2>Teóricas por escuela</h2><p class="mute">Cada tarjeta muestra a la autora y, al girarla, su escuela, su teoría principal y su obra de referencia. Cada una con su escuela, paradigma, teoría y obra.</p></div><div class="grid" id="g"></div>`;
   m.insertAdjacentHTML('afterbegin',`<div class="card studycard"><h2>⭐ Estudia esto</h2><p class="mute">Llevas ${nst()} de ${TH.length} fichas estudiadas.</p><button class="btn" id="st2" ${nextStudy().length?'':'hidden'}>Estudiar 5 fichas nuevas</button></div>`);
   if($('#st2'))$('#st2').onclick=()=>runTheo(nextStudy(),'Estudia esto');
   const g=$('#g');
@@ -801,11 +809,10 @@ function runTheo(l,title,ord){
     $('#fc').innerHTML=`<div class="row" style="margin-bottom:10px"><div style="transform:scale(.6);transform-origin:left center;width:${t.n===COMB?150:72}px;height:72px">${avatar(t)}</div><div><b style="font-size:18px">${esc(t.n)}</b></div></div>
      <div class="expl" style="background:${t.s?SCHC[t.s]:'#64748b'};color:#fff;margin:0 0 6px"><b>Escuela:</b> ${esc(t.s?ESC[t.s]:t.sx)}</div>
      ${t.p?`<div class="expl" style="background:${PARC[t.p]};color:#fff;margin:0 0 10px"><b>Paradigma:</b> ${esc(PAR[t.p].replace('Paradigma de la ','').replace('Paradigma de ',''))}</div>`:''}
-     ${t.man?'':'<span class="tag">De otras fuentes: no está en tu manual</span>'}
-     <p style="margin:6px 0"><b>Teoría principal:</b> ${esc(t.th)}</p>
+     <p style="margin:6px 0"><b>Teoría principal:</b> ${hl(t.th)}</p>
      ${t.b?`<p style="margin:6px 0"><b>Obra de referencia:</b> <i>${esc(t.b)}</i>${t.y?' ('+t.y+')':''}</p>`:''}
-     <p style="margin:6px 0" class="mute">${esc(t.k)}</p>
-     ${t.m?`<p style="margin:6px 0"><b>Tu truco:</b> ${esc(t.m)}</p>`:''}`;
+     <p style="margin:6px 0" class="mute">${hl(t.k)}</p>
+     ${t.m?`<p style="margin:6px 0"><b>Tu truco:</b> ${hl(t.m)}</p>`:''}`;
     $('#ac').innerHTML=`<div class="row"><button class="btn ghost" id="no" style="flex:1">No la sabía</button><button class="btn" id="si" style="flex:1">La sabía</button></div>`;
     const mark=k=>{addXP(k?5:2);next()};$('#no').onclick=()=>mark(false);$('#si').onclick=()=>mark(true)}
   function next(){i++;if(i<deck.length)show();else m.innerHTML=`<div class="card"><h2>Mazo completado</h2><p class="mute">Ahora puedes practicar con el test del tema «Teóricas y escuelas».</p><div class="row"><button class="btn" id="a">Otro mazo</button>${unlocked("test")?'<button class="btn ghost" id="t">Test de teóricas</button>':''}</div></div>`,($('#a')&&($('#a').onclick=()=>go('theo'),$('#t')&&($('#t').onclick=()=>runTest(shuf(QS.filter(q=>q.cat==='Teóricas y escuelas')).slice(0,15),'Teóricas y escuelas'))))}
@@ -872,6 +879,82 @@ function add(m){
   $('#cl').onclick=()=>{store.set('eir_extra',[]);buildBank();go('add')}}
 
 buildBank();render();$('#gear').onclick=openAdmin;
+/* ===== Mapa conceptual ===== */
+Object.assign(ICON,{"Rosamaría Alberdi Castell":"RA","Carmen Domínguez Alcón":"CD","María Teresa Luis Rodrigo":"ML"});
+const MAPW=3000,MAPH=2500;
+const MCL=[
+ {t:'Origen',c:'#64748b',x:1400,y:170,f:t=>t.n==='Florence Nightingale'},
+ {t:'Escuela de las necesidades',c:SCHC.N,x:650,y:700,f:t=>t.s==='N'},
+ {t:'Escuela de la interacción',c:SCHC.I,x:1450,y:720,f:t=>t.s==='I'},
+ {t:'Escuela de los efectos deseables',c:SCHC.E,x:2300,y:700,f:t=>t.s==='E'},
+ {t:'Promoción de la salud',c:SCHC.P,x:500,y:1450,f:t=>t.s==='P'},
+ {t:'Escuela del ser humano unitario',c:SCHC.U,x:1150,y:1500,f:t=>t.s==='U'},
+ {t:'Escuela de caring',c:SCHC.C,x:1800,y:1500,f:t=>t.s==='C'},
+ {t:'Rango medio y valoración',c:'#64748b',x:2500,y:1500,f:t=>!t.s&&!t.es&&t.n!=='Florence Nightingale'},
+ {t:'Referentes españolas',c:'#b45309',x:1500,y:2250,f:t=>!!t.es}];
+/* [de, a, etiqueta, tipo] i = influencia directa (flecha), t = tema en común (discontinua) */
+const MEDG=[
+ ['Florence Nightingale','Virginia Henderson','precursora','i'],
+ ['Virginia Henderson','Faye Glenn Abdellah','parte de las 14 necesidades','i'],
+ ['Virginia Henderson',COMB,'actividades de la vida','i'],
+ ['Dorothea Orem','Barbara Riegel','autocuidado','t'],
+ ['Hildegard Peplau','Ida Jean Orlando','relación enfermera-paciente','t'],
+ ['Ida Jean Orlando','Ernestine Wiedenbach','proceso deliberativo','t'],
+ ['Hildegard Peplau','Joyce Travelbee','relación interpersonal','t'],
+ ['Hildegard Peplau','Imogene King','interacción','t'],
+ ['Dorothy E. Johnson','Callista Roy','sistema conductual → adaptación','i'],
+ ['Myra Estrin Levine','Callista Roy','adaptación','t'],
+ ['Betty Neuman','Nola Pender','prevención','t'],
+ ['Martha Rogers','Margaret Newman','parte de Rogers','i'],
+ ['Martha Rogers','Rosemarie Rizzo Parse','parte de Rogers','i'],
+ ['Jean Watson','Madeleine Leininger','caring','t'],
+ ['Jean Watson','Kristen Swanson','caring','t'],
+ ['Patricia Benner','Kristen Swanson','caring','t'],
+ ['Afaf Ibrahim Meleis','Ramona Mercer','rol','t'],
+ ['Rosamaría Alberdi Castell','Virginia Henderson','Henderson en la formación española','t'],
+ ['María Teresa Luis Rodrigo','Marjory Gordon','diagnósticos y patrones','t'],
+ ['Carmen Domínguez Alcón','Florence Nightingale','historia de la profesión','t']];
+function mapInfo(t){
+  const ov=$('#ov');ov.className='on';ov.style.background='rgba(0,0,0,.6)';const cl=()=>{ov.className='';ov.innerHTML='';ov.style.background=''};
+  ov.innerHTML=`<div class="panel" style="max-height:88vh;overflow:auto"><div style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><div style="transform:scale(.6);transform-origin:left center;width:${t.n===COMB?95:72}px;height:72px;flex:none">${avatar(t)}</div><b style="font-size:19px">${esc(t.n)}</b></div>
+   <div class="expl" style="background:${t.s?SCHC[t.s]:'#64748b'};color:#fff;margin:0 0 6px"><b>Escuela:</b> ${esc(t.s?ESC[t.s]:t.sx)}</div>
+   ${t.p?`<div class="expl" style="background:${PARC[t.p]};color:#fff;margin:0 0 10px"><b>Paradigma:</b> ${esc(PAR[t.p].replace('Paradigma de la ','').replace('Paradigma de ',''))}</div>`:''}
+   <p style="margin:6px 0"><b>Teoría principal:</b> ${hl(t.th)}</p>
+   ${t.b?`<p style="margin:6px 0"><b>Obra:</b> <i>${esc(t.b)}</i>${t.y?' ('+t.y+')':''}</p>`:''}
+   <p style="margin:6px 0" class="mute">${hl(t.k)}</p><button class="btn" id="mx">Cerrar</button></div>`;
+  $('#mx').onclick=cl}
+function mapView(m){
+  const pos={},nodes=[],cls=[];
+  MCL.forEach(c=>{const L=TH.filter(c.f),n=L.length;if(!n)return;const R=n===1?0:Math.max(120,n*36);
+    L.forEach((t,i)=>{const a=-Math.PI/2+i*2*Math.PI/n;pos[t.n]={x:c.x+R*Math.cos(a),y:c.y+R*Math.sin(a)};nodes.push(t)});cls.push({...c,r:R+100})});
+  const lines=MEDG.filter(([a,b])=>pos[a]&&pos[b]).map(([a,b,l,ty])=>{const A=pos[a],B=pos[b],dx=B.x-A.x,dy=B.y-A.y,d=Math.hypot(dx,dy)||1,u=[dx/d,dy/d];
+    const x1=A.x+u[0]*52,y1=A.y+u[1]*52,x2=B.x-u[0]*(ty==='i'?60:52),y2=B.y-u[1]*(ty==='i'?60:52),mx=(A.x+B.x)/2,my=(A.y+B.y)/2;
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${ty==='i'?'#334155':'#94a3b8'}" stroke-width="${ty==='i'?5:4}" ${ty==='i'?'marker-end="url(#ar)"':'stroke-dasharray="12 9"'}/><text x="${mx}" y="${my}" text-anchor="middle" font-size="19" font-weight="700" fill="#334155" stroke="#fff" stroke-width="6" paint-order="stroke">${esc(l)}</text>`}).join('');
+  const nd=t=>{const p=pos[t.n],pc=t.p?PARC[t.p]:'#94a3b8',fn=t.n===COMB?'Nancy Roper':t.n;
+    const inner=(photos()[fn]||PH[fn])?face(fn,84):`<div class="mi">${ICON[t.n]||'🩺'}</div>`;
+    return `<div class="mn" data-n="${esc(t.n)}" style="left:${p.x-48}px;top:${p.y-48}px"><div class="mr" style="border-color:${pc}">${inner}</div><div class="ml">${esc(t.n===COMB?'Roper, Logan y Tierney':t.n)}</div></div>`};
+  m.innerHTML=`<div class="card" style="padding:8px 12px;margin-bottom:8px"><b>🗺️ Mapa conceptual</b> <span class="mute">Arrastra para moverte · rueda o pellizco para acercar · toca una autora para ver su ficha</span></div>
+   <div id="mp"><div id="mw" style="width:${MAPW}px;height:${MAPH}px">
+   <svg width="${MAPW}" height="${MAPH}" style="position:absolute;left:0;top:0"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>${lines}</svg>
+   ${cls.map(c=>`<div class="mc" style="left:${c.x-c.r}px;top:${c.y-c.r}px;width:${2*c.r}px;height:${2*c.r}px;border-color:${c.c};background:${c.c}14"><div class="mt" style="color:${c.c}">${esc(c.t)}</div></div>`).join('')}
+   ${nodes.map(nd).join('')}</div>
+   <div id="mlg"><b>Borde = paradigma</b><br><span style="color:${PARC.C}">●</span> categorización <span style="color:${PARC.I}">●</span> integración <span style="color:${PARC.T}">●</span> transformación<br>━▶ influencia directa &nbsp; ┅ tema en común</div>
+   <div id="mctl"><button class="btn" id="mz1" aria-label="Acercar">＋</button><button class="btn" id="mz2" aria-label="Alejar">－</button><button class="btn ghost" id="mz0" aria-label="Ver todo">⌂</button></div></div>`;
+  const mp=$('#mp'),mw=$('#mw');let S={x:0,y:0,k:1};
+  const apply=()=>{mw.style.transform=`translate(${S.x}px,${S.y}px) scale(${S.k})`};
+  const fit=()=>{const w=mp.clientWidth,h=mp.clientHeight;S.k=Math.min(w/MAPW,h/MAPH);S.x=(w-MAPW*S.k)/2;S.y=(h-MAPH*S.k)/2;apply()};
+  const zoomAt=(cx,cy,f)=>{const k=Math.max(.1,Math.min(2.5,S.k*f));S.x=cx-(cx-S.x)*(k/S.k);S.y=cy-(cy-S.y)*(k/S.k);S.k=k;apply()};
+  const mid=()=>[mp.clientWidth/2,mp.clientHeight/2];
+  mp.addEventListener('wheel',e=>{e.preventDefault();const r=mp.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,e.deltaY<0?1.15:1/1.15)},{passive:false});
+  const ptr=new Map();let moved=0,pinch=0;
+  mp.addEventListener('pointerdown',e=>{if(e.target.closest('#mctl'))return;ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;if(ptr.size===2){const [a,b]=[...ptr.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y)}});
+  mp.addEventListener('pointermove',e=>{const p=ptr.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   if(ptr.size===1){S.x+=dx;S.y+=dy;moved+=Math.abs(dx)+Math.abs(dy);apply()}
+   else if(ptr.size===2){const [a,b]=[...ptr.values()],d=Math.hypot(a.x-b.x,a.y-b.y),r=mp.getBoundingClientRect();if(pinch)zoomAt((a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top,d/pinch);pinch=d;moved=99}});
+  mp.addEventListener('pointerup',e=>{const was=ptr.size;if(!ptr.delete(e.pointerId))return;if(was===1&&moved<8){const n=e.target.closest('.mn');if(n)mapInfo(TH.find(t=>t.n===n.dataset.n))}if(ptr.size<2)pinch=0});
+  mp.addEventListener('pointercancel',e=>{ptr.delete(e.pointerId);pinch=0});
+  $('#mz1').onclick=()=>zoomAt(...mid(),1.3);$('#mz2').onclick=()=>zoomAt(...mid(),1/1.3);$('#mz0').onclick=fit;
+  fit()}
 /* ===== Cuenta en la nube (Supabase) ===== */
 const SB='https://afazjstiqcbopymtrsvt.supabase.co',SBK='sb_publishable_grY8nANvjpLiGKffKTm1KQ_aAgQ78zt';
 const CK=['eir_game','eir_prog','eir_extra','eir_all','eir_photos'];
@@ -894,7 +977,7 @@ async function cloudSync(){const rows=await sbReq('GET',null,'?select=data,updat
  if(cx>lx){applying=true;CK.forEach(k=>{if(k in c.data)_set.call(store,k,c.data[k])});setTimeout(()=>location.reload(),600);return 'Progreso de la nube cargado.'}
  await upload();return 'Progreso guardado en la nube.'}
 function openCloud(){
-  const ov=$('#ov');ov.className='on';ov.style.background='rgba(0,0,0,.6)';const cl=()=>{ov.className='';ov.innerHTML=''};
+  const ov=$('#ov');ov.className='on';ov.style.background='rgba(0,0,0,.6)';const cl=()=>{ov.className='';ov.innerHTML='';ov.style.background=''};
   const inp='width:100%;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;margin:4px 0;background:var(--bg);color:var(--ink)';
   const draw=(msg)=>{const s=sess.get();
    ov.innerHTML=s?`<div class="panel"><h2>☁️ Tu cuenta</h2><p class="mute">Sesión: <b>${esc(s.em)}</b><br>Tu progreso se guarda solo en la nube.</p><p id="cm" class="mute">${msg||''}</p><button class="btn" id="cs">Sincronizar ahora</button><button class="btn ghost" id="co">Salir</button><button class="btn ghost" id="cx">Cerrar</button></div>`

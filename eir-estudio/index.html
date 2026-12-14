@@ -111,7 +111,7 @@ td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
 <div class="wrap">
   <header>
     <h1>EIR Quest<small class="motto">Constancia hoy, comunitaria mañana</small></h1>
-    <div class="mute" id="topinfo"></div>
+    <div style="display:flex;gap:8px;align-items:center"><div class="mute" id="topinfo"></div><button id="cloud" class="btn ghost" style="padding:4px 10px;font-size:14px">☁️ Cuenta</button></div>
   </header>
   <nav id="nav"></nav>
   <main id="main"></main>
@@ -869,7 +869,47 @@ function add(m){
     store.set('eir_extra',[...store.get('eir_extra',[]),...ok]);buildBank();$('#msg').textContent=ok.length+' añadidas.';$('#ta').value=''}catch(e){$('#msg').textContent='JSON no válido.'}};
   $('#cl').onclick=()=>{store.set('eir_extra',[]);buildBank();go('add')}}
 
-buildBank();render();$('#gear').onclick=openAdmin;intro();
+buildBank();render();$('#gear').onclick=openAdmin;
+/* ===== Cuenta en la nube (Supabase) ===== */
+const SB='https://afazjstiqcbopymtrsvt.supabase.co',SBK='sb_publishable_grY8nANvjpLiGKffKTm1KQ_aAgQ78zt';
+const CK=['eir_game','eir_prog','eir_extra','eir_all','eir_photos'];
+const sess={get(){try{return JSON.parse(localStorage.getItem('eir_sess')||'null')}catch(e){return mem.sess||null}},set(v){mem.sess=v;try{v?localStorage.setItem('eir_sess',JSON.stringify(v)):localStorage.removeItem('eir_sess')}catch(e){}}};
+async function sbAuth(path,body){const r=await fetch(SB+'/auth/v1/'+path,{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.msg||j.error_description||j.message||('Error '+r.status));return j}
+function saveSess(j){if(j&&j.access_token)sess.set({at:j.access_token,rt:j.refresh_token,uid:j.user.id,em:j.user.email})}
+async function sbReq(method,body,qs){const s0=sess.get();if(!s0)throw new Error('Sin sesión');
+ const call=()=>fetch(SB+'/rest/v1/eir_progress'+(qs||''),{method,headers:{apikey:SBK,Authorization:'Bearer '+sess.get().at,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=representation'},body:body?JSON.stringify(body):undefined});
+ let r=await call();
+ if(r.status===401){const j=await sbAuth('token?grant_type=refresh_token',{refresh_token:s0.rt});saveSess(j);r=await call()}
+ if(!r.ok)throw new Error('Sincronización '+r.status);return r.json()}
+const bundle=()=>{const o={};CK.forEach(k=>{const v=store.get(k,null);if(v!==null)o[k]=v});return o};
+const _set=store.set;let applying=false,pt=null;
+const setCloud=t=>{const b=$('#cloud');if(b)b.textContent=sess.get()?('☁️ '+t):'☁️ Cuenta'};
+const upload=()=>{const s=sess.get();return sbReq('POST',{user_id:s.uid,data:bundle(),updated_at:new Date().toISOString()},'?on_conflict=user_id')};
+store.set=function(k,v){_set.call(store,k,v);if(CK.includes(k)&&sess.get()&&!applying){clearTimeout(pt);setCloud('…');pt=setTimeout(()=>upload().then(()=>setCloud('✓')).catch(()=>setCloud('⚠')),2500)}};
+async function cloudSync(){const rows=await sbReq('GET',null,'?select=data,updated_at');const c=rows[0];
+ if(!c){await upload();return 'Progreso subido a la nube.'}
+ const cx=(c.data.eir_game&&c.data.eir_game.xp)||0,lx=(G&&G.xp)||0;
+ if(cx>lx){applying=true;CK.forEach(k=>{if(k in c.data)_set.call(store,k,c.data[k])});setTimeout(()=>location.reload(),600);return 'Progreso de la nube cargado.'}
+ await upload();return 'Progreso guardado en la nube.'}
+function openCloud(){
+  const ov=$('#ov');ov.className='on';ov.style.background='rgba(0,0,0,.6)';const cl=()=>{ov.className='';ov.innerHTML=''};
+  const inp='width:100%;padding:10px;font:inherit;border:1px solid var(--line);border-radius:8px;margin:4px 0;background:var(--bg);color:var(--ink)';
+  const draw=(msg)=>{const s=sess.get();
+   ov.innerHTML=s?`<div class="panel"><h2>☁️ Tu cuenta</h2><p class="mute">Sesión: <b>${esc(s.em)}</b><br>Tu progreso se guarda solo en la nube.</p><p id="cm" class="mute">${msg||''}</p><button class="btn" id="cs">Sincronizar ahora</button><button class="btn ghost" id="co">Salir</button><button class="btn ghost" id="cx">Cerrar</button></div>`
+   :`<div class="panel"><h2>☁️ Cuenta en la nube</h2><p class="mute">Con un email y una contraseña (mínimo 6 caracteres) guardas el progreso y sigues en el móvil o en el ordenador.</p><input id="ce" type="email" placeholder="Email" autocomplete="username" style="${inp}"><input id="cp" type="password" placeholder="Contraseña" autocomplete="current-password" style="${inp}"><p id="cm" class="mute">${msg||''}</p><button class="btn" id="ci">Entrar</button><button class="btn ghost" id="cr">Crear cuenta</button><button class="btn ghost" id="cx">Cerrar</button></div>`;
+   const m=t=>{const e=$('#cm');if(e)e.textContent=t};$('#cx').onclick=cl;
+   if(s){$('#cs').onclick=async()=>{m('Sincronizando…');try{m(await cloudSync());setCloud('✓')}catch(e){m('Error: '+e.message)}};$('#co').onclick=()=>{sess.set(null);setCloud('');draw('Sesión cerrada.')}}
+   else{const go=async(reg)=>{const em=$('#ce').value.trim(),pw=$('#cp').value;if(!em||pw.length<6){m('Pon un email y una contraseña de al menos 6 caracteres.');return}
+     m(reg?'Creando cuenta…':'Entrando…');
+     try{let j=await sbAuth(reg?'signup':'token?grant_type=password',{email:em,password:pw});
+      if(!j.access_token){if(reg){try{j=await sbAuth('token?grant_type=password',{email:em,password:pw})}catch(e){m('Cuenta creada. Confirma el email que te ha llegado y luego pulsa Entrar.');return}}}
+      saveSess(j);m(await cloudSync());setCloud('✓');setTimeout(()=>draw('Listo.'),900)}
+     catch(e){m(/invalid login/i.test(e.message)?'Email o contraseña incorrectos.':/already/i.test(e.message)?'Ese email ya tiene cuenta: pulsa Entrar.':'Error: '+e.message)}};
+    $('#ci').onclick=()=>go(false);$('#cr').onclick=()=>go(true)}};
+  draw()}
+$('#cloud').onclick=openCloud;setCloud(sess.get()?'…':'');
+if(sess.get())cloudSync().then(()=>setCloud('✓')).catch(()=>setCloud('⚠'));
+intro();
 </script>
 </body>
 </html>

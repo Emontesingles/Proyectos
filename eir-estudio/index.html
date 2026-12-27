@@ -1123,7 +1123,7 @@ function rReview(log){
   m.querySelectorAll('.rvf').forEach(b=>b.onclick=()=>{m.querySelectorAll('.rvf').forEach(z=>z.classList.toggle('on',z===b));draw(b.dataset.f)});draw('all');window.scrollTo(0,0);$('#rvb').onclick=()=>$('#rv').parentNode.scrollIntoView({behavior:'smooth'})}
 function playRonda(){
   clearInterval(tick);combo=0;const m=$('#main');
-  const deck=shuf(RC).slice(0,12);let i=0,lives=3,good=0,pts=0,state='wait',res=[],log=[],cur=null,t=1,tl=0,tot=12000,beat=0,open=false,bw='',fails=0,okrun=0;window._rts=[];const later=(f,ms)=>window._rts.push(setTimeout(f,ms));const clr=()=>{(window._rts||[]).forEach(clearTimeout);window._rts=[]};
+  const deck=shuf(RC).slice(0,12);let i=0,lives=3,good=0,pts=0,state='wait',res=[],log=[],cur=null,t=1,tl=0,tot=20000,beat=0,open=false,bw='',fails=0,okrun=0;window._rts=[];const later=(f,ms)=>window._rts.push(setTimeout(f,ms));const clr=()=>{(window._rts||[]).forEach(clearTimeout);window._rts=[]};
   m.innerHTML=`<div class="prog"><span>Ronda de planta</span><button class="btn ghost" id="mu" style="padding:4px 10px">Sonido</button></div><div id="hd" style="margin:6px 0"></div><div id="rsc"></div><div class="rbar" id="rb"><i></i></div><div class="card" id="qc" style="margin-top:10px"></div>${admin?'<div class="row"><button class="btn ghost" id="ok1">Admin: acertar</button><button class="btn ghost" id="ko1">Admin: fallar</button></div>':''}`;
   $('#mu').onclick=()=>{muted=!muted};
   const hud=()=>{$('#hd').innerHTML=`<div class="prog"><span>${'♥'.repeat(lives)+'♡'.repeat(3-lives)}</span><span>Hab. ${Math.min(i+1,deck.length)}/${deck.length} · <b>${pts}</b> pts${combo>1?` · 🔥×${combo}`:''}</span></div><div style="display:flex;gap:4px">${deck.map((_,k)=>`<span style="flex:1;height:7px;border-radius:4px;background:${k<res.length?(res[k]?'#22c55e':'#e53935'):k===i?'var(--acc)':'var(--line)'}"></span>`).join('')}</div>`};
@@ -1131,7 +1131,7 @@ function playRonda(){
   const draw=()=>{$('#rsc').innerHTML=rScene(cur.p,state,cur.urg&&state==='wait',bw)};const bar=()=>{const b=$('#rb');if(b){b.className='rbar'+(t<.3?' low':t<.6?' mid':'');b.firstChild.style.width=t*100+'%'}};
   const next=()=>{
     if(i>=deck.length||lives<=0)return finish();
-    const c=deck[i],urg=(i+1)%4===0;tot=urg?6000:12000;tl=tot;t=1;state='wait';open=true;bw='';
+    const c=deck[i],urg=(i+1)%4===0;tot=urg?10000:20000;tl=tot;t=1;state='wait';open=true;bw='';
     const conf=(RCONF[c[1]]||[]).filter(x=>RN.includes(x));const pool=shuf(RN.filter(x=>x!==c[1]&&!conf.includes(x)));
     const opts=shuf([c[1],...shuf(conf).slice(0,2),...pool].slice(0,4).concat([]).filter((x,k,a)=>a.indexOf(x)===k));
     while(opts.length<4){const x=pool.pop();if(!opts.includes(x))opts.push(x)}

@@ -124,6 +124,39 @@ td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
  .pr-card{box-shadow:none}
  @page{margin:10mm}
 }
+
+.nout{animation:nout 1.6s 1s cubic-bezier(.4,0,.7,1) forwards}@keyframes nout{25%{transform:translateX(-14px) rotate(-6deg)}to{transform:translateX(-230px) rotate(-24deg)}}
+.npeek{transform:translate(-62px,22px) rotate(-9deg);transform-origin:90px 270px}
+.bwin{animation:bwin 1.5s cubic-bezier(.35,.1,.3,1) both}@keyframes bwin{from{transform:translateX(380px)}to{transform:none}}
+.cuz{transform-origin:240px 150px;animation:cuz .3s cubic-bezier(.1,.9,.3,1.25) both}@keyframes cuz{from{transform:scale(.6)}to{transform:none}}
+.eyz{transform-origin:240px 96px;animation:eyz 1.2s ease-out both}@keyframes eyz{from{transform:scale(.72)}to{transform:scale(1.05)}}
+.cush{animation:cush .09s infinite alternate}@keyframes cush{from{transform:translate(-2px,1px)}to{transform:translate(2px,-1px)}}
+.cuspin{transform-origin:240px 135px;animation:cusp 24s linear infinite}@keyframes cusp{to{transform:rotate(360deg)}}
+.talk{transform-origin:0 18px;animation:talk .17s infinite alternate}@keyframes talk{from{transform:scaleY(.5)}to{transform:none}}
+.wag{transform-origin:404px 270px;animation:wag .28s ease-in-out infinite alternate}@keyframes wag{from{transform:rotate(-8deg)}to{transform:rotate(9deg)}}
+.pow{transform-origin:79px 70px;animation:cuz .3s .15s cubic-bezier(.1,.9,.3,1.6) both}
+.nod{animation:nod 2.6s ease-in-out infinite;transform-origin:0 40px}@keyframes nod{50%{transform:rotate(1.8deg)}}
+.breathe{animation:brt 3s ease-in-out infinite}.pant{animation:brt .7s ease-in-out infinite}@keyframes brt{50%{transform:translateY(2px)}}
+.blink{animation:blk 4.2s infinite}@keyframes blk{0%,95%,100%{transform:none}97.5%{transform:scaleY(.08)}}
+.sweat{animation:swt 1s ease-in infinite}.s2{animation-delay:.45s}@keyframes swt{from{opacity:1}to{opacity:0;transform:translateY(16px)}}
+.rdrip{animation:rdr 1.4s ease-in infinite}@keyframes rdr{from{opacity:1}to{opacity:0;transform:translateY(20px)}}
+.recg{animation:recg 1.2s linear infinite}@keyframes recg{to{transform:translateX(-72px)}}
+.cld{animation:cld 9s ease-in-out infinite alternate}@keyframes cld{to{transform:translateX(-46px)}}
+.alrm{opacity:.05;animation:alr .8s ease-in-out infinite alternate}@keyframes alr{to{opacity:.24}}
+.spk{animation:spk .8s ease-in-out infinite alternate}@keyframes spk{from{transform:scale(.3) rotate(-25deg)}to{transform:none}}
+.hrt1{animation:hr1 1s ease-out both}@keyframes hr1{from{opacity:0;transform:translateY(24px)}60%{opacity:1}to{opacity:1;transform:translateY(-6px)}}
+#rsc .sv{width:100%;display:block;box-shadow:0 6px 20px #0003}
+#rsc.rin .sv{animation:rin .32s cubic-bezier(.2,.8,.3,1) both}@keyframes rin{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}
+body:has(#rb) #toast{top:8px;bottom:auto;width:92vw;max-width:520px;font-size:13px;padding:7px 12px}
+.rbar{height:11px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}.rbar i{display:block;height:100%;width:100%;border-radius:9px;background:#22c55e}.rbar.mid i{background:#f59e0b}.rbar.low i{background:#e53935}.rbar.low{animation:alow .4s infinite alternate}@keyframes alow{to{box-shadow:0 0 0 3px #e5393566}}
+@media(prefers-reduced-motion:reduce){#rsc *{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+.bwq{background:#fff3c4;border:2px solid #7a2a2a;color:#3b1111;border-radius:14px;padding:10px 14px;margin:8px 0;font-weight:700;font-size:17px;position:relative}
+.bwq b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#a33;margin-bottom:2px}
+.bwq.small{font-size:14px;font-weight:600;padding:6px 10px}
+.ronda-new{position:relative;border:2.5px solid #e53935;background:linear-gradient(135deg,var(--card),#ffe9e7);animation:rpulse 1.8s ease-in-out infinite}
+@media(prefers-color-scheme:dark){.ronda-new{background:linear-gradient(135deg,var(--card),#3a1b19)}}
+.newtag{position:absolute;top:-11px;right:14px;background:#e53935;color:#fff;font-weight:800;font-size:12px;letter-spacing:.06em;padding:3px 10px;border-radius:99px;transform:rotate(3deg)}
+@keyframes rpulse{50%{box-shadow:0 0 0 5px rgba(229,57,53,.18)}}
 </style>
 </head>
 <body>
@@ -419,7 +452,7 @@ const NEED={test:['s',3],games:['s',6],mis:['l',2],stats:['l',2],cards:['l',3],e
 const LBL={test:'Test',games:'Juegos',mis:'Misión',stats:'Progreso',cards:'Tarjetas',exam:'Simulacro',add:'Añadir',fails:'Fallos'};
 const nst=()=>G.studied.length;
 function ok1(k){if(k==='home'||k==='theo')return true;if(k==='fails')return nst()>=3&&QS.some(q=>P(q.id).fail);const n=NEED[k];return n?(n[0]==='s'?nst()>=n[1]:level(G.xp)>=n[1]):true}
-const unlocked=k=>!!G.all||ok1(k);
+const unlocked=k=>true;
 function checkUnlocks(){if(!G.unl){G.unl=Object.keys(LBL).filter(ok1);return}Object.keys(LBL).forEach(k=>{if(ok1(k)&&!G.unl.includes(k)){G.unl.push(k);toast('🔓 Desbloqueado: '+LBL[k])}});gsave();renderNav()}
 function reqTxt(k){const n=NEED[k];return n[0]==='s'?`estudiar ${n[1]} fichas (llevas ${nst()})`:`llegar al nivel ${n[1]}`}
 const nextStudy=(n=5)=>TH.filter(t=>!G.studied.includes(t.n)).slice(0,n);
@@ -463,9 +496,11 @@ function runMission(list,title){
 /* ===== Intro cinematográfica (con música sintetizada) y panel de admin ===== */
 /* ===== Intro cinematográfica ilustrada (personajes originales) ===== */
 const SKN='#f0c7a0',HRB='#6a4126',SKT='#d29a6a',HRK='#17110f',LN='#c9d3d8';
-const gHead=(m='n')=>{const mouth=m==='h'?'<path d="M-9 8 Q0 22 9 8Z" fill="#9b2c2c"/>':m==='w'?'<path d="M-6 12 L6 12" stroke="#a8554a" stroke-width="2.2" stroke-linecap="round"/>':'<path d="M-7 10 Q0 17 7 10" stroke="#a8554a" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
- return `<path d="M-26 -6 Q-31 -42 0 -42 Q31 -42 26 -6 L31 30 Q0 38 -31 30Z" fill="${HRB}"/><rect x="-6" y="18" width="12" height="14" rx="4" fill="${SKN}"/><ellipse rx="20" ry="24" fill="${SKN}"/><path d="M-22 -4 Q-25 -34 0 -33 Q25 -34 22 -4 Q14 -22 -4 -22 Q-16 -20 -22 -4Z" fill="${HRB}"/><circle cx="-8" cy="0" r="2.3" fill="#2a1a10"/><circle cx="8" cy="0" r="2.3" fill="#2a1a10"/><path d="M-12 -7 Q-8 -9 -4 -7 M4 -7 Q8 -9 12 -7" stroke="${HRB}" stroke-width="1.6" fill="none"/><circle cx="-12" cy="9" r="3" fill="#f2a1a1" opacity=".5"/><circle cx="12" cy="9" r="3" fill="#f2a1a1" opacity=".5"/>${mouth}`};
-const gBust=(x,y,s=1,m='n')=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-48 84 Q-48 28 -20 22 L20 22 Q48 28 48 84Z" fill="#fff" stroke="${LN}" stroke-width="2"/><path d="M-9 22 L0 42 L9 22Z" fill="${SKN}"/><rect x="24" y="52" width="3.5" height="16" fill="#c62828"/><rect x="30" y="52" width="3.5" height="16" fill="#1e40af"/>${gHead(m)}</g>`;
+const gHead=(m='n')=>{const mouth={h:'<path d="M-8 9 Q0 12 8 9 Q6 19 0 19 Q-6 19 -8 9Z" fill="#8a2a2a"/><path d="M-6.6 10 Q0 12.6 6.6 10 L6 12.4 Q0 14 -6 12.4Z" fill="#fff"/>',w:'<path d="M-5 14 Q0 10 5 14" stroke="#a8453f" stroke-width="2.2" fill="none" stroke-linecap="round"/>',u:'<path d="M-6 13 L6 11" stroke="#a8453f" stroke-width="2.4" stroke-linecap="round"/>',n:'<path d="M-6 11 Q0 16 6 11" stroke="#a8453f" stroke-width="2.2" fill="none" stroke-linecap="round"/>'}[m]||'';
+ const br={h:'M-13 -8.5 Q-8 -12 -4 -8.5 M4 -8.5 Q8 -12 13 -8.5',w:'M-13 -6 Q-8 -9.5 -4 -9.5 M4 -9.5 Q8 -9.5 13 -6',u:'M-13 -9 L-4 -6 M4 -6 L13 -9',n:'M-13 -7.5 Q-8 -10.5 -4 -8 M4 -8 Q8 -10.5 13 -7.5'}[m];
+ const e=x=>m==='h'?`<path d="M${x-4} .8 Q${x} -4.6 ${x+4} .8" stroke="#2a1a10" stroke-width="2" fill="none" stroke-linecap="round"/>`:`<ellipse cx="${x}" cy="-.4" rx="4" ry="4" fill="#fff"/><circle cx="${x+.6}" cy="0" r="2.7" fill="#6a3f20"/><circle cx="${x+.6}" cy="0" r="1.5" fill="#1c100a"/><circle cx="${x+1.5}" cy="-1" r=".8" fill="#fff"/><path d="M${x-4.6} -1.6 Q${x} -6.4 ${x+4.6} -1.6" stroke="#2a1a10" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+ return `<path d="M-26 -6 Q-31 -42 0 -42 Q31 -42 26 -6 Q36 16 29 34 Q0 40 -29 34 Q-36 16 -26 -6Z" fill="${HRB}"/><path d="M22 0 Q30 18 24 34 M-22 0 Q-30 18 -24 34" stroke="#4a2a17" stroke-width="2.5" fill="none" opacity=".6"/><path d="M-7 16 H7 V31 Q0 35 -7 31Z" fill="${SKT}"/><path d="M-20 -6 Q-20 -26 0 -26 Q20 -26 20 -6 Q20 12 9 20 Q0 26 -9 20 Q-20 12 -20 -6Z" fill="${SKN}"/><path d="M20 -6 Q20 12 9 20 Q4 24 -1 24 Q14 16 14 -8 Q14 -18 8 -25 Q20 -21 20 -6Z" fill="${SKT}" opacity=".32"/><path d="M-22 0 Q-27 -34 0 -35 Q27 -34 22 0 Q20 -12 8 -22 Q-4 -10 -19 -9 Q-22 -4 -22 0Z" fill="${HRB}"/><path d="M-15 -23 Q-4 -32 10 -28" stroke="#a87348" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>${e(-8)}${e(8)}<path d="${br}" stroke="${HRB}" stroke-width="2.1" fill="none" stroke-linecap="round"/><path d="M0 2 Q-3 6 .6 7" stroke="${SKT}" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse cx="-12.5" cy="8" rx="3.8" ry="2.6" fill="#f28b82" opacity=".5"/><ellipse cx="12.5" cy="8" rx="3.8" ry="2.6" fill="#f28b82" opacity=".5"/>${mouth}`};
+const gBust=(x,y,s=1,m='n')=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-48 90 Q-50 34 -20 26 L20 26 Q50 34 48 90Z" fill="#fff" stroke="${LN}" stroke-width="1.5"/><path d="M48 90 Q50 34 20 26 L12 26 Q34 42 33 90Z" fill="#dbe6ee"/><path d="M-13 26 L0 46 L13 26 L7 24 Q0 32 -7 24Z" fill="${SKN}"/><path d="M-16 25 L0 50 L16 25" stroke="#3aa394" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="M-22 30 Q-26 62 -10 64 M22 30 Q24 48 15 54" stroke="#3b4a55" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="-8" cy="65" r="4.6" fill="#9fb0bc" stroke="#3b4a55" stroke-width="1.8"/><path d="M17 64 H38 V78 Q28 82 17 78Z" fill="#fff" stroke="${LN}" stroke-width="1.4"/><rect x="22" y="57" width="3" height="14" rx="1" fill="#c62828"/><rect x="28" y="57" width="3" height="14" rx="1" fill="#1e40af"/>${gHead(m)}</g>`;
 const gFull=(x,y,s,m,arms)=>{const st=`stroke="${SKN}" stroke-width="9" stroke-linecap="round" fill="none"`;
  const a=arms==='up'?`<path d="M-22 -112 L-52 -152 M22 -112 L52 -152" ${st}/><circle cx="-53" cy="-155" r="6" fill="${SKN}"/><circle cx="53" cy="-155" r="6" fill="${SKN}"/>`:arms==='hold'?`<path d="M-24 -112 L-12 -84 M24 -112 L12 -84" ${st}/>`:`<path d="M-24 -112 L-31 -72 M24 -112 L31 -72" ${st}/>`;
  return `<g transform="translate(${x},${y}) scale(${s})"><rect x="-17" y="-62" width="15" height="58" rx="4" fill="#fff" stroke="${LN}" stroke-width="2"/><rect x="2" y="-62" width="15" height="58" rx="4" fill="#fff" stroke="${LN}" stroke-width="2"/><ellipse cx="-10" cy="-2" rx="11" ry="5" fill="#455a64"/><ellipse cx="10" cy="-2" rx="11" ry="5" fill="#455a64"/><path d="M-25 -62 L-28 -118 Q0 -130 28 -118 L25 -62Z" fill="#fff" stroke="${LN}" stroke-width="2"/>${a}<g transform="translate(0,-146)">${gHead(m)}</g></g>`};
@@ -542,14 +577,16 @@ const face=(n,sz=120,ml=0)=>{const p=photos()[n]||PH[n];const st=`width:${sz}px;
 const schoolOf=t=>t.s?ESC[t.s]:t.sx;
 function gamesMenu(m){
   m.innerHTML=`<div class="card"><h2>Juegos para estudiar</h2><p class="mute">Practica las teóricas jugando. Todos dan XP.</p></div>
+  <div class="card ronda-new"><span class="newtag">¡NUEVO!</span><h2>🏥 Ronda de planta</h2><p class="mute">Casos clínicos contra reloj: ¿qué teórica explica al paciente? Pacientes urgentes, combo, ritmo que se acelera… y Concha, la enfermera veterana, que no te va a perdonar ni un fallo.</p><button class="btn bigbtn" id="g8">▶ Jugar ahora</button></div>
   <div class="card"><h2>¿Quién es?</h2><p class="mute">Te enseño la foto y eliges el nombre. Después ves su escuela, su teoría y su libro.</p><button class="btn" id="g1">Jugar</button></div>
   <div class="card"><h2>Parejas</h2><p class="mute">Une a cada autora con su escuela. Cuantos menos movimientos, más XP.</p><button class="btn" id="g2">Jugar</button></div>
   <div class="card"><h2>Parejas: autora y teoría</h2><p class="mute">Une a seis autoras al azar con su teoría o modelo (Henderson ↔ 14 necesidades). Cada vez salen otras.</p><button class="btn" id="g7">Jugar</button></div>
   <div class="card"><h2>Relámpago de escuelas</h2><p class="mute">45 segundos para decir de qué escuela es cada autora. Cada acierto suma, el combo multiplica.</p><button class="btn" id="g3">Jugar</button></div>
   <div class="card"><h2>Urgencias</h2><p class="mute">Una ambulancia trae a un paciente. Responde bien para limpiarle, monitorizarle, ponerle la vía, curarle y medicarle. Si fallas, empeora.</p><button class="btn" id="g4">Jugar</button></div>
+  
   <div class="card"><h2>🕵️ Quién es quién</h2><p class="mute">Tablero con las 30 caras. Tengo una autora secreta: pregúntame por escuela, paradigma u origen y las caras descartadas se apagan. Adivínala con el menor número de preguntas.</p><button class="btn" id="g5">Jugar</button></div>
   <div class="card"><h2>🤖 Adivino yo</h2><p class="mute">Ahora al revés: eliges una teórica en secreto y yo intento adivinarla con preguntas. Tú contestas sí o no. Si te equivocas, te lo corrijo: así repasas.</p><button class="btn" id="g6">Jugar</button></div>`;
-  $('#g1').onclick=gWho;$('#g2').onclick=()=>gPairs('s');$('#g7').onclick=()=>gPairs('t');$('#g3').onclick=gFlash;$('#g4').onclick=gER;$('#g5').onclick=gQQ;$('#g6').onclick=gPC}
+  $('#g1').onclick=gWho;$('#g2').onclick=()=>gPairs('s');$('#g7').onclick=()=>gPairs('t');$('#g3').onclick=gFlash;$('#g4').onclick=gER;$('#g5').onclick=gQQ;$('#g6').onclick=gPC;$('#g8').onclick=gRonda}
 function gEnd(title,lines,xp,again,icon='🏆'){
   music(false);clearInterval(tick);const vg=$('#vg');if(vg)vg.className='';addXP(xp);$('#main').innerHTML=`<div class="card" style="text-align:center"><div style="font-size:56px">${icon}</div><h2>${esc(title)}</h2>${lines}<p><b>+${xp} XP</b></p><div class="quote" style="text-align:left">${esc(pickFr())}</div><div class="row" style="margin-top:14px;justify-content:center"><button class="btn" id="ag">Jugar otra vez</button><button class="btn ghost" id="gm">Juegos</button></div></div>`;
   $('#ag').onclick=again;$('#gm').onclick=()=>go('games')}
@@ -730,6 +767,203 @@ function playER(){
   scene();hud();danger(false);ask();
   if(admin){$('#ok1').onclick=()=>answer(null,null,true);$('#ko1').onclick=()=>answer(null,null,false)}}
 const gER=()=>erCine(playER);
+/* ===== Ronda de planta: casos clínicos con ritmo ===== */
+const RC=[
+["Madre primeriza que dice sentirse incompetente y va ganando identidad materna con las semanas.","Mercer","Mercer: convertirse en madre (identidad y competencia materna)."],
+["Enfermo crónico que no sabe qué significan sus síntomas y vive en la ambigüedad y la falta de información.","Mishel","Mishel: incertidumbre ante la enfermedad."],
+["Mujer con depresión posparto que describe «pérdida de control» y sensación de muerte del yo.","Beck","Beck: depresión posparto (encuentro con el terror, muerte del yo…)."],
+["Madre de un niño con discapacidad que siente tristeza renovada cada vez que otros niños alcanzan un hito.","Eakes, Burke y Hainsworth","Eakes, Burke y Hainsworth: tristeza crónica ante una pérdida continua."],
+["Paciente con insuficiencia cardiaca: se pesa cada día (observar) y ajusta el diurético si se hincha (actuar).","Riegel","Riegel: mantenimiento, monitorización y gestión del autocuidado crónico."],
+["Persona sana a la que se trabaja la autoeficacia y las barreras percibidas para que haga ejercicio.","Pender","Pender: promoción de la salud; bienestar positivo y autoeficacia."],
+["Se refuerza la línea flexible de defensa de un anciano antes de la temporada de gripe, antes de que haya reacción.","Neuman","Neuman: prevención primaria frente a estresores."],
+["Tras el diagnóstico, la enfermera explora con el paciente los patrones significativos de su vida y entiende la enfermedad como parte de su salud.","Newman","Newman: salud como expansión de la conciencia (no confundir con Neuman)."],
+["Paciente con disnea: la enfermera valora primero la conducta y después los estímulos focales, contextuales y residuales.","Roy","Roy: modelo de adaptación; primero conducta, después estímulos."],
+["Se analizan siete subsistemas de conducta: afiliación, dependencia, ingestión, eliminación, sexual, agresivo y realización.","Johnson","Johnson: sistema conductual con siete subsistemas."],
+["La demanda de autocuidado terapéutico supera la capacidad de autocuidado del paciente: hay un déficit y la enfermera compensa en parte.","Orem","Orem: déficit de autocuidado y sistemas enfermeros."],
+["La enfermera ayuda al paciente a ser independiente en 14 necesidades básicas: respirar, comer, eliminar…","Henderson","Henderson: 14 necesidades e independencia."],
+["Resolución sistemática de 21 problemas de enfermería, agrupados en básicos, función corporal, psicosociales y persona-sociedad.","Abdellah","Abdellah: 21 problemas de enfermería."],
+["La enfermera percibe la conducta del paciente, comprueba con él lo que siente y solo después actúa de forma deliberada.","Orlando","Orlando: proceso deliberativo; valida antes de actuar."],
+["Se identifica la necesidad de ayuda observando la conducta, explorando su significado y determinando la causa del malestar. Arte de ayudar.","Wiedenbach","Wiedenbach: arte clínico de ayudar."],
+["Relación terapéutica en fases: orientación, identificación, explotación y resolución; la enfermera actúa como sustituta o asesora.","Peplau","Peplau: relaciones interpersonales (4 fases y 6 roles)."],
+["Enfermera y paciente acuerdan metas y medios, y pactan caminar 15 minutos al día: hay transacción.","King","King: logro de objetivos; transacción como acuerdo orientado a metas."],
+["La relación pasa por encuentro original, identidades emergentes, empatía, simpatía y rapport.","Travelbee","Travelbee: relación persona a persona y rapport."],
+["Tres círculos solapados: cuidado corporal, núcleo de la persona y curación compartida con otros profesionales.","Hall","Hall: care, core y cure."],
+["Para recuperar a una paciente con sueño fragmentado se reduce ruido, se ajusta luz y ventilación y se agrupan los cuidados.","Nightingale","Nightingale: entorno y recuperación (aire, agua, drenaje, limpieza y luz)."],
+["Se previene una úlcera por presión para preservar la integridad estructural del paciente.","Levine","Levine: principio de integridad estructural (conservación)."],
+["Se trata a la persona como campo de energía que cambia con principios de integralidad, resonancia y helicidad.","Rogers","Rogers: seres humanos unitarios (homeodinámica)."],
+["Antes de una cura dolorosa, la enfermera escucha temores, está presente y crea un entorno sanador con 10 procesos caritas.","Watson","Watson: cuidado transpersonal y procesos caritas."],
+["Una familia solicita adaptar los horarios de cuidados a sus rituales: se negocia sin imponer. Sol naciente.","Leininger","Leininger: cuidados culturales; acomodación/negociación."],
+["Enseñar a una madre a cuidar a su bebé es «posibilitar»; también hay que conocer, estar con y mantener creencias.","Swanson","Swanson: cinco procesos de cuidado."],
+["El cuidado se entiende como una forma de ser: las personas son seres que cuidan y responden a la llamada de cuidado.","Boykin y Schoenhofer","Boykin y Schoenhofer: enfermería como cuidado."],
+["Caritas como amor y misericordia; se distinguen tres formas de sufrimiento: por la enfermedad, por los cuidados y por la vida.","Eriksson","Eriksson: cuidado caritativo y sufrimiento."],
+["Un alta segura exige combinar necesidades físicas, recursos económicos, normas legales y valores: el cuidado dentro de la organización.","Ray","Ray: atención burocrática."],
+["Una enfermera pasa de principiante a experta; en un ámbito nuevo vuelve a ser principiante.","Benner","Benner: cinco niveles de competencia."],
+["Un anciano recién alta debe asumir un nuevo rol y aprender cuidados: transición situacional, se complementa el rol.","Meleis","Meleis: teoría de las transiciones y suplementación del rol."],
+["Confort en tres tipos (alivio, tranquilidad y trascendencia) y cuatro contextos: matriz 3 × 4.","Kolcaba","Kolcaba: teoría del confort."],
+["Paciente terminal que desea estar acompañado y sin dolor, con dignidad y en paz: cinco resultados.","Ruland y Moore","Ruland y Moore: final tranquilo de la vida."],
+["La persona vulnerable amplía los límites del yo: intrapersonal, interpersonal, temporal y transpersonal.","Reed","Reed: autotrascendencia."],
+["Salud mental: metáfora del agua, la crisis como tormenta; la persona es experta en su historia y la enfermera la acompaña.","Barker","Barker: modelo de la marea."],
+["Trabajo de enfermedad, de vida cotidiana, biográfico y de articulación en una enfermedad que evoluciona por fases.","Wiener y Dodd","Wiener y Dodd: trayectoria de la enfermedad crónica."],
+["Decisión ética por acuerdo entre los implicados: sinfonología.","Husted y Husted","Husted y Husted: bioética sinfonológica."],
+["Se comprende el mundo desde la perspectiva del paciente para planificar cuidados individualizados: modelado de roles.","Erickson, Tomlin y Swain","Erickson, Tomlin y Swain: modelado y modelado de roles."],
+["Se acompaña a la persona en lo que considera significativo; se trabajan significado, ritmicidad y trascendencia.","Parse","Parse: desarrollo humano (humanbecoming)."],
+["La enfermera ayuda a alguien a reflexionar sobre la acción para aprender de su práctica y mejorar. Autor externo a la enfermería.","Schön","Schön: práctica reflexiva (complemento externo)."],
+["Una enfermera valora a la niña y a su cuidadora con las escalas NCAST: señales del niño y sensibilidad del cuidador.","Barnard","Barnard: interacción cuidador-niño (escalas NCAST)."],
+["12 actividades de la vida, ciclo vital y continuo dependencia-independencia.","Roper, Logan y Tierney","Roper, Logan y Tierney: 12 actividades de la vida (Henderson son 14 necesidades)."]
+];
+const RN=[...new Set(RC.map(c=>c[1]))];
+const RCONF={"Neuman":["Newman"],"Newman":["Neuman"],"Roy":["Johnson","Neuman"],"Johnson":["Roy"],"Orem":["Henderson","Riegel"],"Henderson":["Orem","Roper, Logan y Tierney"],"Orlando":["Wiedenbach"],"Wiedenbach":["Orlando"],"Watson":["Swanson","Eriksson"],"Swanson":["Watson"],"Mishel":["Wiener y Dodd"],"Wiener y Dodd":["Mishel"],"Kolcaba":["Ruland y Moore"],"Ruland y Moore":["Kolcaba"],"Mercer":["Meleis"],"Meleis":["Mercer"],"Pender":["Riegel"],"Riegel":["Pender","Orem"],"Benner":["Schön"],"Schön":["Benner"],"Peplau":["Travelbee","Orlando"],"Travelbee":["Peplau"],"Roper, Logan y Tierney":["Henderson"],"Parse":["Newman"],"Beck":["Mercer"]};
+
+/* ===== Concha, la enfermera veterana (antagonista) ===== */
+const BWQ={ko:["¿Ves? Si es que las nuevas no tenéis ni idea.","Esto, claro, ya no se estudia como se estudiaba.","Te faltan años de experiencia, hija.","En mis tiempos esto se sabía de memoria.","Quita, quita, que lo hago yo.","Mucho título, pero ni idea.","Y esta es la futura especialista... qué miedo me das.","Apártate, que me lo estropeas.","Yo ya te lo decía. Ya te lo decía.","Treinta y ocho años aquí y nadie me escucha."],
+ to:["¡Qué lentas sois! Cuando decidís, el paciente ya se ha ido a casa.","Tú piensa, tú piensa... que el paciente espera.","En mi época esto se contestaba al momento."],
+ ok:["Hmpf. Suerte de principiante.","No te acostumbres.","Eso lo sabía hasta mi gato.","Bueno... no está mal. Para ser nueva.","Tampoco es para ponerse flamenca."],
+ end:["Ya decía yo... Mañana me jubilo, pero hoy aún mando yo.","Se nota que no os cuentan cómo era esto antes.","Anda, vete a repasar, que yo me voy a por el café."],
+ win:["Bueno... no lo has hecho mal. Pero no te lo creas, ¿eh?","Me jubilo contenta: algo de futuro hay. Un poco."]};
+let bwI={};const bwPick=k=>{const a=BWQ[k];bwI[k]=((bwI[k]??Math.floor(Math.random()*a.length))+1)%a.length;return a[bwI[k]]};
+/* ===== Arte de la Ronda: personajes y sala ===== */
+const eye=(x,y,o={})=>{const r=o.r||6.2,lx=o.lx||0,ly=o.ly||0;return o.closed?`<path d="M${x-r} ${y+1} Q${x} ${y-r} ${x+r} ${y+1}" stroke="#3a2418" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
+ :`<g class="blink" style="transform-origin:${x}px ${y}px"><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*(o.h||.95)}" fill="#fff"/><circle cx="${x+lx}" cy="${y+ly}" r="${r*.62}" fill="${o.iris||'#6b4226'}"/><circle cx="${x+lx}" cy="${y+ly}" r="${r*.34}" fill="#1c120c"/><circle cx="${x+lx+r*.22}" cy="${y+ly-r*.25}" r="${r*.2}" fill="#fff"/><path d="M${x-r-.6} ${y-r*.25} Q${x} ${y-r*1.45} ${x+r+.6} ${y-r*.25}" stroke="#3a2418" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>`};
+const PMOUTH={calm:'<path d="M-8 17 Q0 20 8 16" stroke="#8a3f35" stroke-width="2.4" fill="none" stroke-linecap="round"/>',
+ worry:'<path d="M-9 20 Q-4 14 0 17 Q5 20 9 15" stroke="#8a3f35" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
+ happy:'<path d="M-12 12 Q0 16 12 12 Q9 27 0 27 Q-9 27 -12 12Z" fill="#7d2626"/><path d="M-10 13.2 Q0 17 10 13.2 L9 16.5 Q0 19 -9 16.5Z" fill="#fff"/><ellipse cx="0" cy="23.5" rx="5" ry="2.8" fill="#e07a7a"/>',
+ sad:'<path d="M-9 22 Q0 12 9 22" stroke="#8a3f35" stroke-width="2.8" fill="none" stroke-linecap="round"/>',
+ pain:'<path d="M-10 15 Q0 11 10 15 Q11 25 0 25 Q-11 25 -10 15Z" fill="#7d2626"/><path d="M-8.5 15.4 Q0 12.6 8.5 15.4 L8 18 H-8Z" fill="#fff"/>'};
+const PBROW={calm:'M-19 -10 Q-12 -14 -6 -10 M19 -10 Q12 -14 6 -10',worry:'M-19 -8 Q-12 -13 -6 -14 M19 -8 Q12 -13 6 -14',happy:'M-19 -13 Q-12 -18 -6 -13 M19 -13 Q12 -18 6 -13',sad:'M-20 -7 Q-12 -13 -6 -14 M20 -7 Q12 -13 6 -14',pain:'M-19 -9 L-6 -13 M19 -9 L6 -13'};
+/* k: m hombre · w mujer · em anciano · ew anciana · c niña */
+function pHead(p,mood){
+ const {skin:s,sh,hair:h,k}=p,old=k==='em'||k==='ew',kid=k==='c';
+ const back={m:'',w:`<path d="M-33 -4 Q-38 -44 0 -45 Q38 -44 33 -4 Q42 26 32 46 Q0 54 -32 46 Q-42 26 -33 -4Z" fill="${h}"/>`,em:'',ew:`<circle cx="0" cy="-44" r="14" fill="${h}"/><path d="M-9 -49 Q0 -54 9 -48" stroke="#fff" stroke-opacity=".45" stroke-width="2.5" fill="none"/>`,c:`<path d="M-30 -10 Q-52 -14 -48 14 Q-44 26 -36 16 Q-38 2 -28 0Z M30 -10 Q52 -14 48 14 Q44 26 36 16 Q38 2 28 0Z" fill="${h}"/><circle cx="-33" cy="-7" r="4.5" fill="#ff7aa8"/><circle cx="33" cy="-7" r="4.5" fill="#ff7aa8"/>`}[k];
+ const front={m:`<path d="M-31 -2 Q-37 -42 -2 -43 Q38 -44 31 -2 Q29 -14 22 -21 Q4 -14 -14 -25 Q-27 -18 -31 -2Z" fill="${h}"/><path d="M-18 -33 Q0 -41 18 -33" stroke="#fff" stroke-opacity=".22" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+  w:`<path d="M-32 4 Q-38 -43 2 -43 Q38 -42 32 4 Q30 -14 12 -26 Q-8 -8 -28 -10 Q-31 -4 -32 4Z" fill="${h}"/><path d="M-20 -30 Q-2 -40 16 -33" stroke="#fff" stroke-opacity=".25" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+  em:`<path d="M-31 -6 Q-40 -12 -35 10 Q-31 14 -29 8Z M31 -6 Q40 -12 35 10 Q31 14 29 8Z" fill="${h}"/><path d="M-14 -30 Q0 -37 13 -31" stroke="#fff" stroke-opacity=".5" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+  ew:`<path d="M-32 2 Q-38 -40 0 -41 Q38 -40 32 2 Q29 -18 0 -27 Q-29 -18 -32 2Z" fill="${h}"/><path d="M-22 -24 Q-12 -34 0 -35 M22 -24 Q12 -34 0 -35" stroke="#8f959e" stroke-opacity=".5" stroke-width="1.6" fill="none"/>`,
+  c:`<path d="M-31 0 Q-36 -42 0 -42 Q36 -42 31 0 Q28 -14 18 -18 Q10 -12 0 -19 Q-10 -12 -18 -18 Q-28 -14 -31 0Z" fill="${h}"/><path d="M0 -42 V-22" stroke="#000" stroke-opacity=".15" stroke-width="1.5"/>`}[k];
+ const wr=old?`<path d="M-15 -23 Q0 -27 15 -23 M-24 3 l-5 -3 M-24 6 l-5 1 M24 3 l5 -3 M24 6 l5 1 M-14 9 Q-18 15 -14 22 M14 9 Q18 15 14 22" stroke="${sh}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`:'';
+ const gl=old?'<circle cx="-12" cy="0" r="9.5" fill="#fff" fill-opacity=".14" stroke="#7a6a58" stroke-width="1.8"/><circle cx="12" cy="0" r="9.5" fill="#fff" fill-opacity=".14" stroke="#7a6a58" stroke-width="1.8"/><path d="M-3 -1 Q0 -3 3 -1" stroke="#7a6a58" stroke-width="1.8" fill="none"/>':'';
+ const cl=mood==='happy';
+ return `${back}<path d="M-11 22 H11 V46 Q0 54 -11 46Z" fill="${sh}"/><ellipse cx="-31" cy="3" rx="6" ry="8.5" fill="${s}"/><ellipse cx="31" cy="3" rx="6" ry="8.5" fill="${s}"/><path d="M-32 2 l3 4 M32 2 l-3 4" stroke="${sh}" stroke-width="1.6"/>
+ <path d="M-30 -8 Q-30 -38 0 -38 Q30 -38 30 -8 Q31 ${kid?20:18} 14 ${kid?30:32} Q0 ${kid?35:40} -14 ${kid?30:32} Q-31 ${kid?20:18} -30 -8Z" fill="${s}"/><path d="M30 -8 Q31 18 14 32 Q6 37 -2 37 Q22 26 21 -14 Q20 -28 12 -36 Q30 -30 30 -8Z" fill="${sh}" opacity=".28"/>
+ <ellipse cx="-19" cy="11" rx="6" ry="4" fill="#f0776c" opacity="${mood==='happy'?.5:.28}"/><ellipse cx="19" cy="11" rx="6" ry="4" fill="#f0776c" opacity="${mood==='happy'?.5:.28}"/>
+ ${wr}${eye(-12,0,{closed:cl,r:kid?6.8:6,ly:mood==='sad'?1.5:0,lx:-1})}${eye(12,0,{closed:cl,r:kid?6.8:6,ly:mood==='sad'?1.5:0,lx:-1})}${gl}
+ <path d="${PBROW[mood]}" stroke="${old?'#a9adb4':h}" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M-1 3 Q-5 10 1 11" stroke="${sh}" stroke-width="2.2" fill="none" stroke-linecap="round"/>${PMOUTH[mood]}
+ ${k==='em'?`<path d="M-12 13 Q0 7 12 13 Q6 17 0 14 Q-6 17 -12 13Z" fill="${h}"/>`:''}${front}${mood==='pain'?'<path class="sweat" d="M25 -18 q5 8 0 11 q-5 -3 0 -11z" fill="#8fd3f4"/><path class="sweat s2" d="M-24 -14 q5 8 0 11 q-5 -3 0 -11z" fill="#8fd3f4"/>':''}`}
+/* Concha */
+function bwFace(mood){
+ const L={angry:{b:'M-36 -20 Q-22 -17 -7 -5 M36 -20 Q22 -17 7 -5',lid:-4,lx:0,ly:1},shout:{b:'M-37 -24 Q-22 -21 -7 -6 M37 -24 Q22 -21 7 -6',lid:-9,lx:0,ly:0},smug:{b:'M-36 -13 Q-22 -12 -8 -7 M35 -29 Q22 -35 8 -24',lid:-1,lx:3.4,ly:1.5}}[mood]||{};
+ const mouth={angry:'<path d="M-17 29 Q-8 21 0 22 Q8 21 17 29 Q8 27 0 28 Q-8 27 -17 29Z" fill="#a3303f"/><path d="M-20 31 Q-22 27 -17 27 M20 31 Q22 27 17 27" stroke="#b98567" stroke-width="2" fill="none" stroke-linecap="round"/>',
+  smug:'<path d="M-15 28 Q0 30 9 25 Q17 21 20 15 Q18 28 6 32 Q-6 34 -15 28Z" fill="#a3303f"/><path d="M22 12 Q26 16 22 21" stroke="#b98567" stroke-width="2" fill="none" stroke-linecap="round"/>',
+  shout:'<g class="talk"><path d="M-19 20 Q-8 14 0 16 Q8 14 19 20 Q20 44 0 45 Q-20 44 -19 20Z" fill="#a3303f"/><path d="M-15 21 Q0 17 15 21 Q16 40 0 41 Q-16 40 -15 21Z" fill="#4a1018"/><path d="M-14 21 Q0 17 14 21 L13 26 Q0 23 -13 26Z" fill="#fffdf4"/><path d="M-9 39 Q0 29 9 39 Q0 42 -9 39Z" fill="#e0707a"/></g>'}[mood];
+ const jaw=mood==='shout'?52:45;
+ const E=(x)=>`<circle cx="${x}" cy="0" r="11.5" fill="#fff"/><circle cx="${x+(L.lx||0)}" cy="${L.ly||0}" r="5" fill="#4f7a74"/><circle cx="${x+(L.lx||0)}" cy="${L.ly||0}" r="2.7" fill="#14201e"/><circle cx="${x+(L.lx||0)+1.6}" cy="${(L.ly||0)-1.8}" r="1.3" fill="#fff"/><path d="M${x-12} ${L.lid} Q${x} ${L.lid-1} ${x+12} ${L.lid} V-13 H${x-12}Z" fill="#dda98a"/><path d="M${x-11.5} ${L.lid} Q${x} ${L.lid-1} ${x+11.5} ${L.lid}" stroke="#7d4a35" stroke-width="1.8"/><path d="M${x-8} 9 Q${x} 13 ${x+8} 9 L${x+8} 13 H${x-8}Z" fill="#dda98a"/>`;
+ return `<g><circle cx="3" cy="-57" r="17" fill="#b9bfc9"/><path d="M-10 -63 Q3 -74 16 -62 M-12 -56 Q3 -66 19 -55" stroke="#8d95a3" stroke-width="2" fill="none"/><path d="M-24 -70 L26 -50" stroke="#e8a33d" stroke-width="4" stroke-linecap="round"/><path d="M-24 -70 l-5 -2" stroke="#33261a" stroke-width="3" stroke-linecap="round"/></g>
+ <path d="M-40 6 Q-48 -48 0 -50 Q48 -48 40 6Z" fill="#a9b0bc"/>
+ <ellipse cx="-37" cy="4" rx="7" ry="11" fill="#dda98a"/><ellipse cx="37" cy="4" rx="7" ry="11" fill="#cf9678"/><circle cx="-38" cy="17" r="3.6" fill="#fff3d6" stroke="#d6b25a"/><circle cx="38" cy="17" r="3.6" fill="#fff3d6" stroke="#d6b25a"/>
+ <path d="M-34 -14 Q-32 -42 0 -42 Q32 -42 34 -14 Q38 8 33 24 Q27 ${jaw-5} 0 ${jaw} Q-27 ${jaw-5} -33 24 Q-38 8 -34 -14Z" fill="#efc3a4"/>
+ <path d="M34 -14 Q38 8 33 24 Q27 ${jaw-5} 0 ${jaw} Q-6 ${jaw} -12 ${jaw-2} Q22 34 24 4 Q25 -26 10 -41 Q32 -38 34 -14Z" fill="#c98568" opacity=".33"/>
+ <ellipse cx="-24" cy="17" rx="8" ry="6" fill="#e2574c" opacity="${mood==='shout'?.5:.28}"/><ellipse cx="24" cy="17" rx="8" ry="6" fill="#e2574c" opacity="${mood==='shout'?.5:.28}"/>
+ <path d="M-20 -31 Q0 -36 20 -31 M-17 -26 Q0 -30 17 -26 M-3 -18 L-4 -9 M3 -18 L4 -9 M-17 15 Q-26 23 -23 34 M17 15 Q26 23 23 34 M-32 -3 l-5 -4 M-33 2 l-5 0 M32 -3 l5 -4 M33 2 l5 0 M-9 ${jaw-4} Q0 ${jaw-7} 9 ${jaw-4}" stroke="#b98567" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+ ${E(-15)}${E(15)}
+ <path d="M-3 0 Q-5 8 -9 13 Q-10 19 -3 18 Q0 21 4 18 Q10 19 9 13 Q5 8 3 0" fill="#e5ad8c" stroke="#b98567" stroke-width="1.6" stroke-linejoin="round"/>
+ <g fill="none" stroke="#6d2237" stroke-width="2.8"><path d="M-29 -3 Q-29 13 -15 13 Q-3 13 -3 -1 M29 -3 Q29 13 15 13 Q3 13 3 -1"/><path d="M-32 -6 Q-15 -13 -2 -3 Q0 -5 2 -3 Q15 -13 32 -6" stroke-width="3.6" stroke-linecap="round"/></g>
+ <path d="${L.b}" stroke="#6f7683" stroke-width="6" stroke-linecap="round" fill="none"/>${mouth}<circle cx="23" cy="29" r="1.9" fill="#7a4a34"/>
+ <path d="M-39 8 Q-45 -46 0 -47 Q45 -46 39 8 Q38 -14 25 -30 Q12 -36 0 -35 Q-14 -36 -26 -29 Q-37 -14 -39 8Z" fill="#c9ced8"/><path d="M-32 -20 Q-24 -40 -4 -43 M-27 -21 Q-19 -36 -2 -39 M32 -20 Q24 -40 6 -43 M27 -21 Q19 -36 4 -39" stroke="#98a0ae" stroke-width="1.6" fill="none"/>
+ <path d="M-24 -39 Q0 -47 24 -39 L20 -56 Q0 -63 -20 -56Z" fill="#fff" stroke="#c3ccd6" stroke-width="1.4"/><path d="M24 -39 L20 -56 Q12 -60 6 -60 L9 -43Z" fill="#dfe6ee"/><path d="M-2.4 -57 h4.8 v4 h4 v4.6 h-4 v4 h-4.8 v-4 h-4 v-4.6 h4z" fill="#d3303a"/>`}
+const bwBody=`<path d="M-60 120 Q-64 56 -26 44 L26 44 Q64 56 60 120Z" fill="#3f6ea3"/><path d="M60 120 Q64 56 26 44 L14 44 Q42 64 40 120Z" fill="#2c5282" opacity=".6"/><path d="M-14 34 H14 V52 Q0 64 -14 52Z" fill="#cf9678"/><path d="M-26 44 L-14 41 L0 66 L14 41 L26 44 L8 84 L0 68 L-8 84Z" fill="#f4f7fb" stroke="#c9d5e2"/><path d="M0 70 V120" stroke="#2c5282" stroke-width="2"/><circle cx="4" cy="86" r="2" fill="#e9eef5"/><circle cx="4" cy="102" r="2" fill="#e9eef5"/><rect x="20" y="70" width="24" height="15" rx="2.5" fill="#fff"/><rect x="20" y="70" width="24" height="5" rx="2" fill="#d3303a"/><path d="M24 79 H40" stroke="#8a97a8" stroke-width="1.6"/><path d="M-32 70 v7" stroke="#d6b25a" stroke-width="2"/><circle cx="-32" cy="83" r="6.5" fill="#fff" stroke="#d6b25a" stroke-width="2.4"/><path d="M-32 83 v-3.5 M-32 83 l2.6 1.4" stroke="#333" stroke-width="1.3"/>`;
+const hand=(x,y,r=0)=>`<g transform="translate(${x},${y}) rotate(${r})"><path d="M-9 -2 Q-11 -13 -5 -13 L-4 -5 L-3 -16 Q0 -19 2 -16 L2 -5 L4 -14 Q8 -16 8 -12 L8 -3 Q13 -7 14 -3 Q12 8 4 11 Q-8 12 -9 -2Z" fill="#efc3a4" stroke="#b98567" stroke-width="1.4" stroke-linejoin="round"/></g>`;
+const bwBust=(x,y,s,mood,pose)=>`<g transform="translate(${x},${y}) scale(${s})">${bwBody}${pose==='push'?`<path d="M-44 66 Q-78 72 -92 50" stroke="#355f90" stroke-width="21" fill="none" stroke-linecap="round"/><path d="M34 70 Q-30 108 -84 82" stroke="#3f6ea3" stroke-width="21" fill="none" stroke-linecap="round"/>${hand(-98,40,-60)}${hand(-93,76,-75)}`:`<path d="M-50 74 Q-60 108 -18 104 L30 98" stroke="#355f90" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M50 74 Q60 112 18 110 L-26 102" stroke="#4779b0" stroke-width="20" fill="none" stroke-linecap="round"/>${hand(-34,98,-60)}`}<g class="${pose==='push'?'':'nod'}">${bwFace(mood)}</g></g>`;
+const bwRays=(a,b)=>`<rect width="480" height="270" fill="${a}"/><g class="cuspin">${Array.from({length:14},(_,i)=>{const p=i*Math.PI/7,q=p+.2;return `<path d="M240 135 L${(240+Math.cos(p)*420).toFixed(1)} ${(135+Math.sin(p)*420).toFixed(1)} L${(240+Math.cos(q)*420).toFixed(1)} ${(135+Math.sin(q)*420).toFixed(1)}Z" fill="${b}"/>`}).join('')}</g><rect width="480" height="270" fill="url(#rvg)"/>`;
+const RDEF=`<defs><radialGradient id="rvg" cx="50%" cy="48%" r="68%"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#1a0509" stop-opacity=".75"/></radialGradient><linearGradient id="rfl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`;
+/* plano detalle de los ojos */
+const bwEyes=mood=>SV(`${RDEF}<rect width="480" height="270" fill="#1a0509"/><svg x="0" y="48" width="480" height="174" viewBox="0 0 480 174" overflow="hidden"><rect width="480" height="174" fill="#8d1f2b"/><g class="eyz"><g transform="translate(240,96) scale(6.6)">${bwFace(mood)}</g></g></svg>`);
+/* primer plano hablando */
+const bwCU=mood=>{const c={angry:['#8d1f2b','#a92a36'],shout:['#c0322b','#e0523a'],smug:['#4b2a63','#5f387c']}[mood];
+ return SV(`${RDEF}${bwRays(c[0],c[1])}<g class="cuz"><g class="${mood==='shout'?'cush':'nod'}"><g transform="translate(${mood==='smug'?205:225},${mood==='shout'?142:150}) rotate(${mood==='smug'?-7:mood==='angry'?4:0}) scale(${mood==='shout'?2.55:2.3})">${bwBody}${bwFace(mood)}</g></g></g>
+ ${mood==='smug'?'':`<g class="wag"><path d="M404 290 Q396 232 402 204" stroke="#3f6ea3" stroke-width="48" fill="none" stroke-linecap="round"/><path d="M378 196 Q374 160 392 156 L392 98 Q393 86 402 86 Q411 86 411 98 L412 150 Q434 150 434 172 Q434 206 408 210 Q384 212 378 196Z" fill="#efc3a4" stroke="#b98567" stroke-width="2.4" stroke-linejoin="round"/><path d="M394 160 Q412 154 430 164 M392 176 Q412 170 432 178 M394 191 Q411 186 429 191" stroke="#b98567" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M397 94 Q402 88 407 94 V101 H397Z" fill="#c8434f"/></g>`}
+ ${mood==='shout'?'<g class="pow"><path d="M60 26 L78 44 L104 30 L102 56 L130 64 L106 78 L114 104 L88 92 L70 114 L62 88 L34 92 L50 70 L28 52 L56 52Z" fill="#ffd23f" stroke="#1a0509" stroke-width="3" stroke-linejoin="round"/><text x="79" y="79" text-anchor="middle" font-size="26" font-weight="900" fill="#c0322b" transform="rotate(-8 79 72)">¡EH!</text></g>':''}`)};
+/* racha de 3: corte relámpago de 0,8 s */
+const bwZ=()=>SV(`${RDEF}${bwRays('#4b2a63','#5f387c')}<g transform="translate(150,146) rotate(-6) scale(2.2)">${bwBody}${bwFace('smug')}</g><path d="M292 62 Q292 40 316 40 H440 Q464 40 464 62 V122 Q464 144 440 144 H330 L276 166 L294 130 Q292 128 292 122Z" fill="#fff" stroke="#1a0509" stroke-width="4" stroke-linejoin="round"/><text x="378" y="105" text-anchor="middle" font-size="38" font-weight="900" fill="#a3303f">¡Zorra!</text>`);
+/* Pacientes: cada caso lleva el suyo */
+const RK=q=>/niña y a su/.test(q)?'c':/anciano/i.test(q)?'em':/terminal/.test(q)?'ew':/insuficiencia|crónico que/.test(q)?'em':/madre|mujer|una paciente|dolorosa/i.test(q)?'w':/fragmentado/.test(q)?'w':['m','ew','w','m','em'][q.length%5];
+const RSK=[['#f6cfae','#c98a66'],['#e8b088','#b0744c'],['#c98d60','#8f5a35'],['#9a6541','#6b4027'],['#f9dcc3','#d29c7c']];
+const rPat=(q,i)=>{const k=RK(q),s=RSK[i%5],dk=['#2b1b14','#5a3420','#8a4b24','#1f1a1c','#b5793a'];return{k,skin:s[0],sh:s[1],hair:k==='em'||k==='ew'?'#d9dde3':(i%5===2||i%5===3)?'#231815':dk[(i*3)%5],i}};
+const RW=[['#dff1ec','#b9ddd3','#5bb4a6','#3f9486'],['#e6eefb','#c2d4f0','#6d93d6','#4f74b8'],['#fdf0dc','#f3d9b0','#e59a56','#c47a38'],['#f7e6ee','#e9c5d6','#c9739a','#a8557b']];
+function rScene(p,state,urgent,bw){
+ const i=p.i,[w1,w2,b1,b2]=RW[i%4],mood=state==='ok'?'happy':state==='ko'?'sad':urgent?'pain':(i%2?'worry':'calm');
+ const sky=i<4?['#ffd9a8','#ffeecb']:i<8?['#8fd0f7','#dff3ff']:['#f7a072','#ffd9b0'];
+ const nurse=`<g class="${bw?(bw==='push'?'nout':'npeek'):''}"><g class="breathe">${gBust(92,158,1.42,bw==='stay'?'u':state==='ok'?'h':state==='ko'||urgent?'w':'n')}</g>${bw?'':`<g transform="translate(118,232) rotate(-8)"><rect x="-24" y="-20" width="48" height="62" rx="4" fill="#a8703f"/><rect x="-19" y="-13" width="38" height="50" fill="#fff"/><rect x="-10" y="-24" width="20" height="9" rx="3" fill="#8a97a8"/><path d="M-13 -4 H12 M-13 4 H12 M-13 12 H4" stroke="#b5c1cc" stroke-width="2.4"/><path d="M-28 4 Q-20 -2 -14 4 Q-12 12 -20 15 Q-28 14 -28 4Z" fill="${SKN}" stroke="${SKT}" stroke-width="1.4"/></g>`}</g>`;
+ const con=bw?`<g class="${bw==='push'?'bwin':''}">${bwBust(bw==='push'?178:128,150,1.02,bw==='push'?'shout':'angry',bw)}</g>`:'';
+ const beat='M0 0 H16 L20 -4 L24 0 H28 L32 -16 L37 12 L41 0 H50 L54 -5 L58 0 H72',col=urgent?'#ff6b6b':'#5dffa0';
+ const table={c:'<g transform="translate(436,206)"><circle cx="-8" cy="-31" r="5" fill="#a8703f"/><circle cx="8" cy="-31" r="5" fill="#a8703f"/><ellipse cx="0" cy="-8" rx="13" ry="13" fill="#b98050"/><circle cx="0" cy="-24" r="11" fill="#b98050"/><ellipse cx="0" cy="-20" rx="5" ry="4" fill="#e8c39a"/><circle cx="-4" cy="-26" r="1.6" fill="#222"/><circle cx="4" cy="-26" r="1.6" fill="#222"/><circle cx="0" cy="-22" r="1.6" fill="#222"/></g>'}[p.k]||(i%2?'<g transform="translate(436,206)"><path d="M-9 0 L-12 -20 H12 L9 0Z" fill="#7cb9e8"/><path d="M-12 -20 H-4 L-3 0 H-9Z" fill="#fff" opacity=".35"/><path d="M-4 -20 Q-8 -34 -13 -38 M0 -20 V-44 M4 -20 Q8 -32 13 -36" stroke="#4d9a5b" stroke-width="2.6" fill="none"/><g fill="#ff7f8f"><circle cx="-14" cy="-41" r="7"/><circle cx="14" cy="-39" r="7" fill="#ffc24b"/><circle cx="0" cy="-49" r="8" fill="#ff9fb8"/></g><circle cx="-14" cy="-41" r="2.5" fill="#fff3c4"/><circle cx="14" cy="-39" r="2.5" fill="#a35a1a"/><circle cx="0" cy="-49" r="3" fill="#fff3c4"/></g>':'<g transform="translate(436,206)"><rect x="-20" y="-7" width="32" height="7" rx="1.5" fill="#d3303a"/><rect x="-16" y="-13" width="28" height="6" rx="1.5" fill="#2f6fb0"/><path d="M10 -16 L8 -34 H22 L20 -16Z" transform="translate(-2,16)" fill="#cfeaf8" stroke="#94c3dd" stroke-width="1.4"/></g>');
+ const spark=(x,y,s)=>`<path class="spk" style="transform-origin:${x}px ${y}px;animation-delay:${(x%7)*.09}s" d="M${x} ${y-s} Q${x+s*.2} ${y-s*.2} ${x+s} ${y} Q${x+s*.2} ${y+s*.2} ${x} ${y+s} Q${x-s*.2} ${y+s*.2} ${x-s} ${y} Q${x-s*.2} ${y-s*.2} ${x} ${y-s}Z" fill="#ffc93c"/>`;
+ return SV(`${RDEF}<defs><linearGradient id="rwl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="${w1}"/><stop offset="1" stop-color="${w2}"/></linearGradient><linearGradient id="rsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient><linearGradient id="rbl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${b1}"/><stop offset="1" stop-color="${b2}"/></linearGradient><clipPath id="rmo"><rect x="398" y="42" width="66" height="44" rx="3"/></clipPath></defs>
+ <rect width="480" height="270" fill="url(#rwl)"/><rect y="176" width="480" height="94" fill="${w2}"/><rect y="172" width="480" height="6" fill="#fff" opacity=".75"/>
+ <g><rect x="16" y="16" width="136" height="114" rx="6" fill="#fff"/><rect x="23" y="23" width="122" height="100" fill="url(#rsk)"/><circle cx="${40+i*8}" cy="${i<4?66-i*6:i<8?40:44+(i-8)*7}" r="11" fill="#fff6cf"/><g fill="#fff" opacity=".85"><path class="cld" d="M94 50 q3 -11 14 -8 q9 -8 16 2 q10 0 9 7 h-39z"/></g><path d="M23 108 l14 -10 h12 v-12 h16 v18 h12 v-26 h14 v20 h16 v-12 h14 v14 h10 v23 h-108z" fill="#5d7f9a" opacity=".45"/><path d="M84 23 V123 M23 70 H145" stroke="#fff" stroke-width="5"/><path d="M12 12 H156" stroke="#b99a72" stroke-width="5" stroke-linecap="round"/><path d="M14 14 Q40 14 38 14 Q38 80 18 134 H10 V14Z M154 14 Q132 14 132 14 Q132 80 150 134 H160 V14Z" fill="${b1}" opacity=".75"/></g>
+ <path d="M23 123 L145 123 L300 270 L70 270Z" fill="#fff" opacity=".2"/>
+ <rect x="196" y="14" width="184" height="9" rx="4.5" fill="#fff"/><rect x="204" y="22" width="168" height="22" fill="url(#rfl)"/>${state==='ok'?'':`<text x="288" y="58" text-anchor="middle" font-size="13" font-weight="800" fill="${b2}">HAB. ${201+i}</text>`}
+ <path d="M196 270 V118 Q196 80 234 80 H342 Q380 80 380 118 V270Z" fill="#a8764d"/><path d="M206 270 V120 Q206 90 236 90 H340 Q370 90 370 120 V270Z" fill="#c08a5c"/>
+ <path d="M212 206 Q204 108 226 104 Q288 92 350 104 Q372 108 364 206Z" fill="#fff"/><path d="M364 206 Q372 108 350 104 Q338 102 326 101 Q350 120 344 206Z" fill="#dbe5ee"/>
+ <path d="M384 270 V54 M378 54 H392" stroke="#a9b6c1" stroke-width="4" stroke-linecap="round"/><path d="M370 62 h18 q3 0 3 3 v26 q0 6 -12 9 q-12 -3 -12 -9 v-26 q0 -3 3 -3z" fill="#dff3fb" stroke="#8fc0d6" stroke-width="1.8"/><path d="M368 78 h22 v13 q0 5 -11 8 q-11 -3 -11 -8z" fill="#7fcbe8"/><circle class="rdrip" cx="379" cy="106" r="2.4" fill="#7fcbe8"/><path d="M379 100 Q378 170 350 206" stroke="#a9d5e6" stroke-width="2.4" fill="none"/>
+ <rect x="392" y="35" width="78" height="60" rx="8" fill="#2b3640"/><rect x="398" y="42" width="66" height="44" rx="3" fill="#07150f"/><g clip-path="url(#rmo)"><g class="recg" style="animation-duration:${urgent?.65:state==='ok'?1.5:1.2}s"><path d="${beat} M72 0 ${beat.replace(/([HL]) ?(\d+)/g,(m,a,n)=>a+(+n+72))}" transform="translate(398,70)" stroke="${col}" stroke-width="2.2" fill="none" stroke-linejoin="round"/></g></g><text x="402" y="54" font-size="11" font-weight="800" fill="${col}">♥ ${urgent?138:state==='ok'?72:88}</text><path d="M431 95 V206" stroke="#a9b6c1" stroke-width="5"/>
+ <rect x="396" y="206" width="84" height="64" fill="#d9a877"/><rect x="392" y="201" width="88" height="8" rx="3" fill="#ecc394"/><rect x="404" y="220" width="70" height="26" rx="3" fill="#c99462"/><circle cx="439" cy="233" r="3" fill="#8a6038"/>${table}
+ <g class="${urgent?'pant':'breathe'}"><g transform="translate(288,138)"><g transform="translate(0,2) scale(${p.k==='c'?1:1.12})"><path d="M-50 92 Q-52 48 -22 40 L22 40 Q52 48 50 92Z" fill="#e9f3fb"/><path d="M50 92 Q52 48 22 40 L14 40 Q34 56 32 92Z" fill="#c5d8e8"/><g fill="#9cc3de"><circle cx="-28" cy="60" r="2"/><circle cx="-12" cy="70" r="2"/><circle cx="14" cy="66" r="2"/><circle cx="30" cy="58" r="2"/><circle cx="-34" cy="78" r="2"/></g><g class="nod">${pHead(p,mood)}</g></g></g></g>
+ <path d="M182 270 V222 Q190 200 236 202 Q288 192 342 202 Q388 200 394 222 V270Z" fill="url(#rbl)"/><path d="M182 226 Q190 200 236 202 Q288 192 342 202 Q388 200 394 226 Q388 214 342 216 Q288 206 236 216 Q190 214 182 226Z" fill="#fff"/><path d="M226 224 Q222 246 230 270 M288 216 Q294 244 286 270 M350 224 Q356 246 346 270" stroke="${b2}" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/>
+ <path d="M246 196 Q240 214 262 216 Q276 217 276 209 Q274 202 262 202Z M330 196 Q336 214 314 216 Q300 217 300 209 Q302 202 314 202Z" fill="${p.skin}" stroke="${p.sh}" stroke-width="1.5"/>
+ ${urgent?'<g><path d="M176 14 h26 v5 h-26z" fill="#444"/><path d="M178 19 q0 20 11 20 q11 0 11 -20z" fill="#ff2d3f"/></g><rect class="alrm" width="480" height="270" fill="#ff1f35"/>':''}
+ ${state==='ko'?'<rect width="480" height="270" fill="url(#rvg)" opacity=".6"/>':''}${nurse}${con}
+ ${state==='ok'?spark(206,72,15)+spark(362,66,12)+spark(222,40,8)+spark(346,98,9)+spark(172,104,11)+'<path class="hrt1" d="M288 72 q-12 -9 -12 -17 q0 -8 7 -8 q4 0 5 4 q1 -4 5 -4 q7 0 7 8 q0 8 -12 17z" fill="#ff5d73"/>':''}`)}
+const rCover=()=>SV(`${RDEF}${bwRays('#0f766e','#17897f')}<g class="breathe">${gBust(132,150,1.6,'n')}</g>${bwBust(340,146,1.16,'angry','stay')}<path d="M252 -10 L222 280" stroke="#fff" stroke-width="5"/>`);
+function gRonda(){
+  view='games';renderNav();clearInterval(tick);const m=$('#main');combo=0;
+  m.innerHTML=`<div class="card" style="text-align:center"><div id="rsc">${rCover()}</div><h2 style="margin-top:12px">Ronda de planta</h2><p class="mute">12 pacientes, 3 vidas. Lee el caso y señala qué teórica explica la situación. Cada paciente tiene su tiempo: cuanto más rápido aciertes, más puntos. Cada cuatro, entra un <b>urgente</b> con la mitad de tiempo y el doble de puntos. El combo acelera el ritmo. Ojo con <b>Concha</b>, la enfermera veterana a punto de jubilarse: cada fallo te lo va a recordar y te querrá quitar el paciente.</p><button class="btn bigbtn" id="rs">¡Empezar la ronda!</button></div>`;
+  $('#rs').onclick=playRonda}
+function playRonda(){
+  clearInterval(tick);combo=0;const m=$('#main');
+  const deck=shuf(RC).slice(0,12);let i=0,lives=3,good=0,pts=0,state='wait',res=[],cur=null,t=1,tl=0,tot=12000,beat=0,open=false,bw='',fails=0,okrun=0;window._rts=[];const later=(f,ms)=>window._rts.push(setTimeout(f,ms));const clr=()=>{(window._rts||[]).forEach(clearTimeout);window._rts=[]};
+  m.innerHTML=`<div class="prog"><span>Ronda de planta</span><button class="btn ghost" id="mu" style="padding:4px 10px">Sonido</button></div><div id="hd" style="margin:6px 0"></div><div id="rsc"></div><div class="rbar" id="rb"><i></i></div><div class="card" id="qc" style="margin-top:10px"></div>${admin?'<div class="row"><button class="btn ghost" id="ok1">Admin: acertar</button><button class="btn ghost" id="ko1">Admin: fallar</button></div>':''}`;
+  $('#mu').onclick=()=>{muted=!muted};
+  const hud=()=>{$('#hd').innerHTML=`<div class="prog"><span>${'♥'.repeat(lives)+'♡'.repeat(3-lives)}</span><span>Hab. ${Math.min(i+1,deck.length)}/${deck.length} · <b>${pts}</b> pts${combo>1?` · 🔥×${combo}`:''}</span></div><div style="display:flex;gap:4px">${deck.map((_,k)=>`<span style="flex:1;height:7px;border-radius:4px;background:${k<res.length?(res[k]?'#22c55e':'#e53935'):k===i?'var(--acc)':'var(--line)'}"></span>`).join('')}</div>`};
+  const see=()=>window.scrollTo({top:$('#hd').getBoundingClientRect().top+window.scrollY-6,behavior:'instant'});
+  const draw=()=>{$('#rsc').innerHTML=rScene(cur.p,state,cur.urg&&state==='wait',bw)};const bar=()=>{const b=$('#rb');if(b){b.className='rbar'+(t<.3?' low':t<.6?' mid':'');b.firstChild.style.width=t*100+'%'}};
+  const next=()=>{
+    if(i>=deck.length||lives<=0)return finish();
+    const c=deck[i],urg=(i+1)%4===0;tot=urg?6000:12000;tl=tot;t=1;state='wait';open=true;bw='';
+    const conf=(RCONF[c[1]]||[]).filter(x=>RN.includes(x));const pool=shuf(RN.filter(x=>x!==c[1]&&!conf.includes(x)));
+    const opts=shuf([c[1],...shuf(conf).slice(0,2),...pool].slice(0,4).concat([]).filter((x,k,a)=>a.indexOf(x)===k));
+    while(opts.length<4){const x=pool.pop();if(!opts.includes(x))opts.push(x)}
+    cur={c,urg,opts:shuf(opts),p:rPat(c[0],i)};
+    $('#qc').innerHTML=`<span class="tag" style="${urg?'background:#e53935;color:#fff':''}">${urg?'🚨 URGENTE · doble de puntos':'Hab. '+(i+1)}</span><div class="q" style="font-size:17px">${esc(c[0])}</div><div id="op"></div><div id="fb"></div>`;
+    cur.opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>answer(o,b);$('#op').append(b)});
+    hud();draw();bar();const rs=$('#rsc');rs.onclick=null;rs.classList.remove('rin');void rs.offsetWidth;rs.classList.add('rin');see();tone(urg?880:520,.08,.05,'triangle')};
+  const answer=(o,btn,forced)=>{
+    if(!open)return;open=false;const c=cur.c;const ok=forced!==undefined?forced:o===c[1];award(ok);
+    const speed=Math.max(0,t);const gain=ok?Math.round((10+speed*20+Math.min(combo,8)*3)*(cur.urg?2:1)):0;pts+=gain;
+    res.push(ok);state=ok?'ok':'ko';
+    document.querySelectorAll('#op .opt').forEach(b=>{b.disabled=true;if(b.textContent===c[1])b.classList.add('ok')});if(!ok&&btn)btn.classList.add('ko');
+    if(ok){good++;okrun++;fails=0;tone(660,.1,.05);setTimeout(()=>tone(990,.14,.05),110)}else{lives--;okrun=0;fails++;if(o!==null||forced===false){tone(150,.3,.07,'sawtooth')}const mm=$('#main');mm.classList.remove('shake');void mm.offsetWidth;mm.classList.add('shake');try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}
+    const timeout=o===null&&forced===undefined;const quip=ok&&okrun>=2&&okrun!==3&&Math.random()<.4?`<div class="bwq small"><b>Concha, refunfuñando</b>«${esc(bwPick('ok'))}»</div>`:'';
+    $('#fb').innerHTML=ok?`<div class="expl" style="padding:8px 12px"><b>+${gain}</b> · ${esc(c[2])}</div>${quip}`:`<div class="expl"><b>${o===null&&forced===undefined?'¡Se acabó el tiempo!':'Incorrecto.'}</b> ${esc(c[2])}</div><button class="btn" id="sg">Siguiente</button>`;
+    hud();draw();i++;
+    if(!ok){const mood=timeout||fails>=2?'shout':(i%2?'angry':'smug');const q=timeout?bwPick('to'):bwPick('ko');
+      const wide=()=>{if(bw==='stay')return;bw='stay';draw();$('#rsc').onclick=null};
+      const fb=$('#fb').getBoundingClientRect();if(fb.bottom>innerHeight-10)window.scrollBy({top:fb.bottom-innerHeight+16,behavior:'smooth'});
+      later(()=>{see();$('#rsc').classList.remove('rin');bw='push';draw();$('#rsc').onclick=wide;tone(110,.3,.07,'sawtooth')},3500);
+      later(()=>{if(bw!=='push')return;$('#rsc').innerHTML=bwEyes(mood);$('#rsc').onclick=wide;tone(70,.4,.09,'sawtooth')},6500);
+      later(()=>{if(bw!=='push')return;$('#rsc').innerHTML=bwCU(mood)+`<div class="bwq"><b>Concha, 38 años en la planta${fails>=2?' · «¡Te quito el paciente!»':''}</b>«${esc(q)}»</div>`;tone(98,.22,.08,'square');tone(147,.3,.05,'sawtooth');},7800);
+      later(wide,12000)}
+    const go1=()=>{clr();hud();next()};
+    if(!ok)$('#sg').onclick=go1;if(ok&&okrun===3){see();later(()=>{$('#rsc').classList.remove('rin');$('#rsc').innerHTML=bwZ();tone(196,.1,.07,'square');setTimeout(()=>tone(131,.25,.07,'square'),110)},500);later(()=>draw(),1300)}
+    later(go1,ok?(okrun===3?1500:1100):14500)};
+  const finish=()=>{clearInterval(tick);clr();const win=lives>0;
+    gEnd(win?'¡Ronda completada!':'Ronda interrumpida',`<p>${good} de ${deck.length} pacientes bien atendidos · <b>${pts}</b> puntos.</p><div class="bwq" style="text-align:left"><b>Concha</b>«${esc(bwPick(win?'win':'end'))}»</div>`,good*5+Math.round(pts/10)+(win?20:0),playRonda,win?'🏥':'💔')};
+  tick=setInterval(()=>{
+    if(!open)return;tl-=50;t=Math.max(0,tl/tot);beat+=50;const per=Math.max(250,500-Math.min(combo,8)*30);
+    if(beat>=per){beat=0;tone(cur.urg?330:200,.04,.03,'triangle')}
+    bar();
+    if(tl<=0)answer(null,null)},50);
+  next();
+  if(admin){$('#ok1').onclick=()=>answer(null,null,true);$('#ko1').onclick=()=>answer(null,null,false)}}
+
 
 /* ===== Navegación ===== */
 let view='home';
@@ -746,8 +980,8 @@ function printView(m){
   ${leg}<div class="pr-grid">${order.map(([c,tt])=>`<h3 class="pr-h">${esc(tt)}</h3>`+TH.filter(t=>t.cap===c).map(card).join('')).join('')}<h3 class="pr-h">Tarjetas comparativas</h3>${CMP.map(cmpCard).join('')}</div>`;
   $('#pb').onclick=()=>window.print()}
 const NAV=[['home','Inicio'],['theo','Estudia'],['mis','Misión'],['games','Juegos'],['test','Test'],['cards','Tarjetas'],['exam','Simulacro'],['fails','Fallos'],['print','Imprimir'],['stats','Progreso'],['add','Añadir']];
-function go(v,arg){clearInterval(tick);music(false);const vg=$('#vg');if(vg)vg.className='';view=v;render(arg)}
-function renderNav(){$('#nav').innerHTML=NAV.filter(([k])=>unlocked(k)).map(([k,n])=>`<button class="${view===k?'on':''}${k==='theo'?' study':''}" data-v="${k}">${k==='theo'?'📖 ':''}${n}</button>`).join('');
+function go(v,arg){clearInterval(tick);(window._rts||[]).forEach(clearTimeout);window._rts=[];music(false);const vg=$('#vg');if(vg)vg.className='';view=v;render(arg)}
+function renderNav(){$('#nav').innerHTML=NAV.filter(([k])=>unlocked(k)).map(([k,n])=>`<button class="${view===k?'on':''}${k==='theo'?' study':''}" data-v="${k}">${k==='theo'?'📖 ':''}${n}${k==='games'?' 🆕':''}</button>`).join('');
  $('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.v))}
 function render(arg){renderNav();const m=$('#main');
  const fn={home,mis:misPick,games:gamesMenu,theo:theoPick,test:pickTopic,cards:pickCards,exam:examStart,fails:fails,stats,add,map:mapView,master:mapMaster,print:printView}[view];fn(m,arg);
@@ -757,14 +991,14 @@ function render(arg){renderNav();const m=$('#main');
 function home(m){
   const tot=TH.length,lock=Object.keys(NEED).filter(k=>!unlocked(k)).sort((x,y)=>(NEED[x][0]==='s'?0:1)-(NEED[y][0]==='s'?0:1)||NEED[x][1]-NEED[y][1])[0];
   const g=[];
-  m.innerHTML=`<div class="card studycard" style="text-align:center"><h2>⭐ ESTUDIA ESTO</h2>
+  m.innerHTML=`<div class="card ronda-new" style="text-align:center"><span class="newtag">¡NUEVO!</span><h2>🏥 Ronda de planta</h2><p class="mute">Casos clínicos contra reloj… y Concha vigilando.</p><button class="btn bigbtn" id="hr8">▶ Jugar ahora</button></div><div class="card studycard" style="text-align:center"><h2>⭐ ESTUDIA ESTO</h2>
    <p class="mute">Las teóricas del mapa maestro, una a una. Llevas <b>${nst()}</b> de ${tot} fichas.</p>
    <button class="btn bigbtn" id="hs">📖 VER LAS TARJETAS</button>
    <p class="mute" style="margin-top:8px">Con flechas ◀ ▶ para avanzar y volver</p>
    <div class="row" style="justify-content:center"><button class="btn ghost" id="hm">🗺️ Mapa maestro</button><button class="btn ghost" id="hc">🧠 Mapa conceptual</button><button class="btn ghost" id="hn" ${nextStudy().length?'':'hidden'}>Solo las 5 que me faltan</button></div></div>
    <div class="card"><h2>Agrupadas por cosas en común</h2>${groupsHTML(g)}</div>`
    +gameCard()+(lock?`<div class="card"><h2>🔒 Próximo desbloqueo: ${LBL[lock]}</h2><p class="mute">Para abrirlo: ${reqTxt(lock)}.</p></div>`:'');
-  $('#hs').onclick=()=>runTheo(TH,'Todas las tarjetas',1);$('#hn').onclick=()=>runTheo(nextStudy(),'Las que me faltan',1);$('#hm').onclick=()=>go('master');$('#hc').onclick=()=>go('map');
+  $('#hs').onclick=()=>runTheo(TH,'Todas las tarjetas',1);if($('#hr8'))$('#hr8').onclick=gRonda;$('#hn').onclick=()=>runTheo(nextStudy(),'Las que me faltan',1);$('#hm').onclick=()=>go('master');$('#hc').onclick=()=>go('map');
   m.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const x=g[b.dataset.g];runTheo(x[1],x[0],1)});
   $('#vi').onclick=()=>intro(0);$('#otra').onclick=e=>{e.preventDefault();$('#fr').textContent=pickFr()}}
 

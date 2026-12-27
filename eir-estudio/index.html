@@ -148,7 +148,7 @@ td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
 .hrt1{animation:hr1 1s ease-out both}@keyframes hr1{from{opacity:0;transform:translateY(24px)}60%{opacity:1}to{opacity:1;transform:translateY(-6px)}}
 #rsc .sv{width:100%;display:block;box-shadow:0 6px 20px #0003}
 #rsc.rin .sv{animation:rin .32s cubic-bezier(.2,.8,.3,1) both}@keyframes rin{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}
-body:has(#rb) #toast{top:8px;bottom:auto;width:92vw;max-width:520px;font-size:13px;padding:7px 12px}
+body:has(#rb) #toast,body:has(#rv) #toast{top:8px;bottom:auto;width:92vw;max-width:520px;font-size:13px;padding:7px 12px}
 .cv{position:relative;width:min(94vw,720px,96vh);aspect-ratio:480/340;border-radius:16px;overflow:hidden;box-shadow:0 12px 40px #000a;cursor:pointer;flex:none;background:#000}
 .cvs{position:absolute;inset:0;visibility:hidden}.cvs.on{visibility:visible}.cvs .cvl{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .cvs:not(.on) .cvl,.cvs:not(.on){animation:none!important}.cvs svg *{animation:none!important}
@@ -166,6 +166,7 @@ body:has(#rb) #toast{top:8px;bottom:auto;width:92vw;max-width:520px;font-size:13
 .on>.cshk{animation:c-sh .11s infinite alternate}@keyframes c-sh{from{transform:translateX(-.35%)}to{transform:translateX(.35%)}}
 .on>.cout{animation:c-pop .28s cubic-bezier(.2,.9,.3,1.2) .9s both,c-out .2s 2.8s forwards}@keyframes c-out{to{opacity:0}}
 .cvs.on>.d2{animation-delay:.2s}.cvs.on>.d3{animation-delay:.3s}.cvs.on>.d5{animation-delay:.5s}.cvs.on>.d6{animation-delay:.6s}.cvs.on>.d8{animation-delay:.8s}.cvs.on>.d9:not(.cout){animation-delay:.9s}.cvs.on>.d14{animation-delay:1.4s}.cvs.on>.d15{animation-delay:1.5s}.cvs.on>.d20{animation-delay:2s}.cvs.on>.d30{animation-delay:3s}
+.rvi{border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;padding:10px 12px;margin-bottom:10px}.rvi.ko{border-left-color:var(--ko)}.rvi p{margin:4px 0 6px;font-weight:600}.rvi .good{color:var(--ok)}.rvi .bad{color:var(--ko)}.rvi .btn{margin-top:8px;padding:7px 12px;font-size:14px}.chip.rvf.on{background:var(--acc);border-color:var(--acc);color:var(--card)}
 .rbar{height:11px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}.rbar i{display:block;height:100%;width:100%;border-radius:9px;background:#22c55e}.rbar.mid i{background:#f59e0b}.rbar.low i{background:#e53935}.rbar.low{animation:alow .4s infinite alternate}@keyframes alow{to{box-shadow:0 0 0 3px #e5393566}}
 @media(prefers-reduced-motion:reduce){#rsc *{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 .bwq{background:#fff3c4;border:2px solid #7a2a2a;color:#3b1111;border-radius:14px;padding:10px 14px;margin:8px 0;font-weight:700;font-size:17px;position:relative}
@@ -972,9 +973,17 @@ function gRonda(){
   view='games';renderNav();clearInterval(tick);const m=$('#main');combo=0;
   m.innerHTML=`<div class="card" style="text-align:center"><div id="rsc">${rCover()}</div><h2 style="margin-top:12px">Ronda de planta</h2><p class="mute">12 pacientes, 3 vidas. Lee el caso y señala qué teórica explica la situación. Cada paciente tiene su tiempo: cuanto más rápido aciertes, más puntos. Cada cuatro, entra un <b>urgente</b> con la mitad de tiempo y el doble de puntos. El combo acelera el ritmo. Ojo con <b>Concha</b>, la enfermera veterana a punto de jubilarse: cada fallo te lo va a recordar y te querrá quitar el paciente.</p><button class="btn bigbtn" id="rs">¡Empezar la ronda!</button></div>`;
   $('#rs').onclick=()=>rCine(playRonda)}
+/* repaso final: caso, tu respuesta, la correcta y su ficha */
+const rFicha=n=>TH.find(t=>lab(t)===n)||TH.find(t=>t.n.includes(n));
+function rReview(log){
+  const ko=log.filter(x=>!x.ok).length,m=$('#main');
+  m.insertAdjacentHTML('beforeend',`<div class="card"><h2>Repasa tus respuestas</h2><div class="chips" style="margin:8px 0 12px"><button class="chip rvf on" data-f="all">Todas ${log.length}</button><button class="chip rvf" data-f="ko" ${ko?'':'disabled'}>Fallos ${ko}</button></div><div id="rv"></div></div>`);
+  const draw=f=>{$('#rv').innerHTML=log.map((x,k)=>f==='ko'&&x.ok?'':`<div class="rvi ${x.ok?'ok':'ko'}"><div class="mute">${x.ok?'✔':'✘'} Hab. ${k+1}${x.urg?' · 🚨 urgente':''}</div><p>${esc(x.c[0])}</p>${x.ok?'':`<div>Tu respuesta: <b class="bad">${x.to?'se acabó el tiempo':esc(x.a||'—')}</b></div>`}<div>Correcta: <b class="good">${esc(x.c[1])}</b></div><div class="mute">${esc(x.c[2])}</div><button class="btn ghost" data-t="${k}">Ver su ficha</button></div>`).join('');
+    $('#rv').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>mapInfo(rFicha(log[b.dataset.t].c[1])))};
+  m.querySelectorAll('.rvf').forEach(b=>b.onclick=()=>{m.querySelectorAll('.rvf').forEach(z=>z.classList.toggle('on',z===b));draw(b.dataset.f)});draw('all');window.scrollTo(0,0);$('#rvb').onclick=()=>$('#rv').parentNode.scrollIntoView({behavior:'smooth'})}
 function playRonda(){
   clearInterval(tick);combo=0;const m=$('#main');
-  const deck=shuf(RC).slice(0,12);let i=0,lives=3,good=0,pts=0,state='wait',res=[],cur=null,t=1,tl=0,tot=12000,beat=0,open=false,bw='',fails=0,okrun=0;window._rts=[];const later=(f,ms)=>window._rts.push(setTimeout(f,ms));const clr=()=>{(window._rts||[]).forEach(clearTimeout);window._rts=[]};
+  const deck=shuf(RC).slice(0,12);let i=0,lives=3,good=0,pts=0,state='wait',res=[],log=[],cur=null,t=1,tl=0,tot=12000,beat=0,open=false,bw='',fails=0,okrun=0;window._rts=[];const later=(f,ms)=>window._rts.push(setTimeout(f,ms));const clr=()=>{(window._rts||[]).forEach(clearTimeout);window._rts=[]};
   m.innerHTML=`<div class="prog"><span>Ronda de planta</span><button class="btn ghost" id="mu" style="padding:4px 10px">Sonido</button></div><div id="hd" style="margin:6px 0"></div><div id="rsc"></div><div class="rbar" id="rb"><i></i></div><div class="card" id="qc" style="margin-top:10px"></div>${admin?'<div class="row"><button class="btn ghost" id="ok1">Admin: acertar</button><button class="btn ghost" id="ko1">Admin: fallar</button></div>':''}`;
   $('#mu').onclick=()=>{muted=!muted};
   const hud=()=>{$('#hd').innerHTML=`<div class="prog"><span>${'♥'.repeat(lives)+'♡'.repeat(3-lives)}</span><span>Hab. ${Math.min(i+1,deck.length)}/${deck.length} · <b>${pts}</b> pts${combo>1?` · 🔥×${combo}`:''}</span></div><div style="display:flex;gap:4px">${deck.map((_,k)=>`<span style="flex:1;height:7px;border-radius:4px;background:${k<res.length?(res[k]?'#22c55e':'#e53935'):k===i?'var(--acc)':'var(--line)'}"></span>`).join('')}</div>`};
@@ -993,7 +1002,7 @@ function playRonda(){
   const answer=(o,btn,forced)=>{
     if(!open)return;open=false;const c=cur.c;const ok=forced!==undefined?forced:o===c[1];award(ok);
     const speed=Math.max(0,t);const gain=ok?Math.round((10+speed*20+Math.min(combo,8)*3)*(cur.urg?2:1)):0;pts+=gain;
-    res.push(ok);state=ok?'ok':'ko';
+    res.push(ok);log.push({c,ok,a:o,to:o===null&&forced===undefined,urg:cur.urg});state=ok?'ok':'ko';
     document.querySelectorAll('#op .opt').forEach(b=>{b.disabled=true;if(b.textContent===c[1])b.classList.add('ok')});if(!ok&&btn)btn.classList.add('ko');
     if(ok){good++;okrun++;fails=0;tone(660,.1,.05);setTimeout(()=>tone(990,.14,.05),110)}else{lives--;okrun=0;fails++;if(o!==null||forced===false){tone(150,.3,.07,'sawtooth')}const mm=$('#main');mm.classList.remove('shake');void mm.offsetWidth;mm.classList.add('shake');try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}
     const timeout=o===null&&forced===undefined;const quip=ok&&okrun>=2&&okrun!==3&&Math.random()<.4?`<div class="bwq small"><b>Concha, refunfuñando</b>«${esc(bwPick('ok'))}»</div>`:'';
@@ -1008,9 +1017,11 @@ function playRonda(){
       later(wide,3900)}
     const go1=()=>{clr();hud();next()};
     if(!ok)$('#sg').onclick=go1;if(ok&&okrun===3){see();later(()=>{$('#rsc').classList.remove('rin');$('#rsc').innerHTML=bwZ();tone(196,.1,.07,'square');setTimeout(()=>tone(131,.25,.07,'square'),110)},500);later(()=>draw(),1300)}
-    later(go1,ok?(okrun===3?1500:1100):5600)};
+    if(i>=deck.length||lives<=0){let b=$('#sg');if(!b){$('#fb').insertAdjacentHTML('beforeend','<button class="btn" id="sg"></button>');b=$('#sg')}b.textContent='Ver resultados y respuestas';b.style.width='100%';b.onclick=go1;const r=b.getBoundingClientRect();if(ok&&r.bottom>innerHeight-10)window.scrollBy({top:r.bottom-innerHeight+16,behavior:'smooth'})}
+    else later(go1,ok?(okrun===3?1500:1100):5600)};
   const finish=()=>{clearInterval(tick);clr();const win=lives>0;
-    gEnd(win?'¡Ronda completada!':'Ronda interrumpida',`<p>${good} de ${deck.length} pacientes bien atendidos · <b>${pts}</b> puntos.</p><div class="bwq" style="text-align:left"><b>Concha</b>«${esc(bwPick(win?'win':'end'))}»</div>`,good*5+Math.round(pts/10)+(win?20:0),playRonda,win?'🏥':'💔')};
+    gEnd(win?'¡Ronda completada!':'Ronda interrumpida',`<div id="rsc" style="margin-bottom:8px">${bwCU(win?'smug':'shout')}</div><div class="bwq" style="text-align:left"><b>Concha</b>«${esc(bwPick(win?'win':'end'))}»</div><p>${good} de ${log.length} pacientes bien atendidos · <b>${pts}</b> puntos.</p><button class="btn" id="rvb" style="width:100%">📋 Repasar mis respuestas</button>`,good*5+Math.round(pts/10)+(win?20:0),playRonda,'');
+    rReview(log)};
   tick=setInterval(()=>{
     if(!open)return;tl-=50;t=Math.max(0,tl/tot);beat+=50;const per=Math.max(250,500-Math.min(combo,8)*30);
     if(beat>=per){beat=0;tone(cur.urg?330:200,.04,.03,'triangle')}

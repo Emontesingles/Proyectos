@@ -504,7 +504,7 @@ function misPick(m){
 function runMission(list,title){
   const items=prioritize(list).slice(0,10).map(q=>({q,o:shuf(q.opts)}));
   if(!items.length)return;combo=0;view='mis';renderNav();
-  let i=0,hearts=3,gained=0,perfect=true;const m=$('#main');
+  let i=0,hearts=3,gained=0,perfect=true;miss=[];const m=$('#main');
   const hr=()=>'♥'.repeat(hearts)+'♡'.repeat(3-hearts);
   function show(){
     const {q,o}=items[i];
@@ -513,7 +513,7 @@ function runMission(list,title){
     o.forEach(t=>{const b=document.createElement('button');b.className='opt';b.textContent=t;if(t===q.opts[0])b.dataset.ok=1;b.onclick=()=>answer(t,b);$('#opts').append(b)});
     if(admin)$('#ad').onclick=()=>answer(q.opts[0],null)}
   function answer(t,btn){
-    const {q}=items[i],ok=t===q.opts[0];const r=record(q,ok);gained+=r.gain;if(!ok){hearts--;perfect=false}
+    const {q}=items[i],ok=t===q.opts[0];const r=record(q,ok);gained+=r.gain;if(!ok){hearts--;perfect=false;addMiss(q.q,t,q.opts[0],q.ex)}
     document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.textContent===q.opts[0])b.classList.add('ok')});
     if(!ok&&btn)btn.classList.add('ko');
     const last=i+1>=items.length||hearts===0;
@@ -527,7 +527,7 @@ function runMission(list,title){
     <div class="stats"><div class="stat"><b>${gained}</b><span class="mute">XP por preguntas</span></div><div class="stat"><b>+${bonus}</b><span class="mute">bonus</span></div><div class="stat"><b>${G.xp}</b><span class="mute">XP total</span></div></div>
     <div class="quote" style="text-align:left">${esc(win?pickFr():pickFr(1))}</div>
     <div class="row" style="margin-top:14px;justify-content:center"><button class="btn" id="re">Otra misión</button><button class="btn ghost" id="hm">Inicio</button></div></div>`;
-    $('#re').onclick=()=>go('mis');$('#hm').onclick=()=>go('home')}
+    $('#re').onclick=()=>go('mis');$('#hm').onclick=()=>go('home');missShow();window.scrollTo(0,0)}
   show()}
 
 /* ===== Intro cinematográfica (con música sintetizada) y panel de admin ===== */
@@ -630,9 +630,15 @@ function gamesMenu(m){
   <div class="card"><h2>🕵️ Quién es quién</h2><p class="mute">Tablero con las 30 caras. Tengo una autora secreta: pregúntame por escuela, paradigma u origen y las caras descartadas se apagan. Adivínala con el menor número de preguntas.</p><button class="btn" id="g5">Jugar</button></div>
   <div class="card"><h2>🤖 Adivino yo</h2><p class="mute">Ahora al revés: eliges una teórica en secreto y yo intento adivinarla con preguntas. Tú contestas sí o no. Si te equivocas, te lo corrijo: así repasas.</p><button class="btn" id="g6">Jugar</button></div>`;
   $('#g1').onclick=gWho;$('#g2').onclick=()=>gPairs('s');$('#g7').onclick=()=>gPairs('t');$('#g3').onclick=gFlash;$('#g4').onclick=gER;$('#g5').onclick=gQQ;$('#g6').onclick=gPC;$('#g8').onclick=gRonda;$('#g9').onclick=gRelevo}
+/* repaso de fallos al final de cualquier juego (sin reloj, se queda hasta que ella quiera) */
+let miss=[];
+const addMiss=(q,a,ok,ex)=>miss.push({q,a,ok,ex});
+const missHTML=()=>`<div class="card" id="rvm" style="text-align:left"><h2>${miss.length?'Repasa tus fallos ('+miss.length+')':'Sin fallos, ¡bien!'}</h2>${miss.map(x=>`<div class="rvi ko"><p>${esc(x.q)}</p>${x.a!=null?`<div>Tu respuesta: <b class="bad">${esc(x.a)}</b></div>`:''}<div>Correcta: <b class="good">${esc(x.ok)}</b></div>${x.ex?`<div class="mute">${esc(x.ex)}</div>`:''}</div>`).join('')}</div>`;
+function missShow(){const m=$('#main');m.insertAdjacentHTML('beforeend',missHTML());if(!miss.length)return;
+  const c=m.querySelector('.card'),b=document.createElement('button');b.className='btn';b.style.width='100%';b.textContent='📋 Repasar mis fallos ('+miss.length+')';b.onclick=()=>$('#rvm').scrollIntoView({behavior:'smooth'});(c.querySelector('.row')||c.lastElementChild).before(b)}
 function gEnd(title,lines,xp,again,icon='🏆'){
   music(false);clearInterval(tick);const vg=$('#vg');if(vg)vg.className='';addXP(xp);$('#main').innerHTML=`<div class="card" style="text-align:center"><div style="font-size:56px">${icon}</div><h2>${esc(title)}</h2>${lines}<p><b>+${xp} XP</b></p><div class="quote" style="text-align:left">${esc(pickFr())}</div><div class="row" style="margin-top:14px;justify-content:center"><button class="btn" id="ag">Jugar otra vez</button><button class="btn ghost" id="gm">Juegos</button></div></div>`;
-  $('#ag').onclick=again;$('#gm').onclick=()=>go('games')}
+  $('#ag').onclick=again;$('#gm').onclick=()=>go('games');window.scrollTo(0,0)}
 function gPC(){
   view='games';renderNav();const m=$('#main');
   const Q=[];
@@ -694,22 +700,22 @@ function gQQ(){
     log=`❌ No es ${esc(sel)}. Te quedan ${lives} intentos.`;sel=null;draw()}
   draw()}
 function gWho(){
-  view='games';renderNav();combo=0;const m=$('#main');const R=shuf(PP()).slice(0,10);let i=0,ok=0,xp=0;
+  view='games';renderNav();combo=0;const m=$('#main');const R=shuf(PP()).slice(0,10);let i=0,ok=0,xp=0;miss=[];
   function show(){
     const t=R[i];const opts=shuf([t,...shuf(PP().filter(x=>x.n!==t.n)).slice(0,3)]);
     m.innerHTML=`<div class="prog"><span>¿Quién es?</span><span>${i+1} / ${R.length} · ${xp} XP</span></div><div class="card" style="text-align:center"><div style="display:flex;justify-content:center;margin-bottom:12px">${face(t.n,180)}</div><div id="o"></div><div id="fb"></div></div>`;
     opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o.n;if(o.n===t.n)b.dataset.ok=1;b.onclick=()=>pick(o,b,t);$('#o').append(b)})}
   function pick(o,b,t){
-    const good=o.n===t.n;if(good)ok++;const r=award(good);xp+=r.gain;
+    const good=o.n===t.n;if(good)ok++;else addMiss(t.th,o.n,t.n,schoolOf(t));const r=award(good);xp+=r.gain;
     document.querySelectorAll('#o .opt').forEach(x=>{x.disabled=true;if(x.textContent===t.n)x.classList.add('ok')});if(!good)b.classList.add('ko');
     $('#fb').innerHTML=`<div class="expl" style="text-align:left"><b>${esc(t.n)}</b><br>${esc(schoolOf(t))}${t.p?' · '+esc(PAR[t.p]):''}<br>${esc(t.th)}${t.b?'<br><i>'+esc(t.b)+'</i>':''}</div><button class="btn" id="nx">${i+1<R.length?'Siguiente':'Terminar'}</button>`;
-    $('#nx').onclick=()=>{i++;i<R.length?show():gEnd('¿Quién es? completado',`<p>${ok} de ${R.length} aciertos.</p>`,15,gWho)}}
+    $('#nx').onclick=()=>{i++;i<R.length?show():(gEnd('¿Quién es? completado',`<p>${ok} de ${R.length} aciertos.</p>`,15,gWho),missShow())}}
   show()}
 function gPairs(mode){
   view='games';renderNav();const m=$('#main');
   let P;if(mode==='t')P=shuf(PP().filter((t,i,a)=>a.findIndex(x=>x.ttl===t.ttl)===i)).slice(0,6);else{const byS={};shuf(PP().filter(t=>t.s)).forEach(t=>{if(!byS[t.s])byS[t.s]=t});P=Object.values(byS)}
   const cards=shuf(P.flatMap(t=>[{k:t.n,type:'f',t},{k:t.n,type:'s',t}]));
-  let open=[],moves=0,done=0,lock=false;
+  let open=[],moves=0,done=0,lock=false;miss=[];
   m.innerHTML=`<div class="prog"><span>${mode==='t'?'Parejas: autora y teoría':'Parejas: autora y escuela'}</span><span id="mv">0 movimientos</span></div><div id="bd" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"></div>`;
   const bd=$('#bd');
   cards.forEach(c=>{const b=document.createElement('button');b.className='topic';b.style.cssText='min-height:130px;display:flex;align-items:center;justify-content:center;text-align:center';b.textContent='?';b.style.fontSize='28px';
@@ -718,18 +724,18 @@ function gPairs(mode){
       open.push([c,b]);
       if(open.length===2){moves++;$('#mv').textContent=moves+' movimientos';const[[a,ba],[d,bd2]]=open;
         if(a.k===d.k&&a.type!==d.type){a.done=d.done=true;ba.style.borderColor=bd2.style.borderColor='var(--ok)';ba.style.background=bd2.style.background='var(--okbg)';open=[];done++;award(true);
-          if(done===P.length)setTimeout(()=>gEnd('¡Parejas completado!',`<p>${moves} movimientos.</p>`,Math.max(20,100-5*moves),()=>gPairs(mode)),500)}
-        else{lock=true;award(false);setTimeout(()=>{[[a,ba],[d,bd2]].forEach(([x,bb])=>{x.up=false;bb.textContent='?';bb.style.fontSize='28px'});open=[];lock=false},1000)}}};
+          if(done===P.length)setTimeout(()=>gEnd('¡Parejas completado!',`<p>${moves} movimientos.</p>`,Math.max(20,100-5*moves),()=>gPairs(mode)),500),setTimeout(missShow,520)}
+        else{lock=true;award(false);if(a.type!==d.type){const f=a.type==='f'?a.t:d.t;const s=a.type==='f'?d.t:a.t;addMiss(f.n,mode==='t'?s.ttl:ESC[s.s],mode==='t'?f.ttl:ESC[f.s])}setTimeout(()=>{[[a,ba],[d,bd2]].forEach(([x,bb])=>{x.up=false;bb.textContent='?';bb.style.fontSize='28px'});open=[];lock=false},1000)}}};
     bd.append(b)})}
 function gFlash(){
   view='games';renderNav();combo=0;const m=$('#main');clearInterval(tick);
-  const withS=PP().filter(t=>t.s),noS=PP().filter(t=>!t.s&&!t.var);let t,left=45,score=0,xp=0,cm=0,wrong=[];
+  const withS=PP().filter(t=>t.s),noS=PP().filter(t=>!t.s&&!t.var);let t,left=45,score=0,xp=0,cm=0;miss=[];
   m.innerHTML=`<div class="prog"><span>Relámpago de escuelas</span><span><span class="timer" id="tl">45</span> s · <b id="sc">0</b> aciertos</span></div><div class="card" style="text-align:center"><div id="pp"></div><div id="op" style="margin-top:8px"></div></div>`;
   const next=()=>{{const pl=Math.random()<.6?withS:noS;t=pl[Math.floor(Math.random()*pl.length)]}$('#pp').innerHTML=`<div style="display:flex;justify-content:center;margin-bottom:8px">${face(t.n,110)}</div><div class="q" style="margin:0">${esc(t.n)}</div>`;
     $('#op').innerHTML='';[...Object.keys(ESC),'X'].forEach(k=>{const b=document.createElement('button');b.className='opt';b.textContent=ESC[k]||'Sin escuela asignada en el mapa';if(k===(t.s||'X'))b.dataset.ok=1;b.onclick=()=>ans(k);$('#op').append(b)})};
-  const ans=k=>{if(k===(t.s||'X')){score++;cm++;const g=10+Math.min(cm,10)*2;xp+=g;award(true);$('#sc').textContent=score}else{cm=0;award(false);wrong.push(t)}next()};
+  const ans=k=>{if(k===(t.s||'X')){score++;cm++;const g=10+Math.min(cm,10)*2;xp+=g;award(true);$('#sc').textContent=score}else{cm=0;award(false);addMiss('Escuela de '+t.n,ESC[k]||'Sin escuela asignada',ESC[t.s]||'Sin escuela asignada',t.th)}next()};
   tick=setInterval(()=>{left--;$('#tl').textContent=left;if(left<=0){clearInterval(tick);
-    gEnd('¡Tiempo!',`<p>${score} aciertos.</p>${wrong.length?'<div class="expl" style="text-align:left"><b>Para repasar</b><br>'+[...new Map(wrong.map(w=>[w.n,w])).values()].map(w=>esc(w.n)+': '+esc(ESC[w.s]||'Sin escuela asignada')).join('<br>')+'</div>':''}`,Math.max(10,xp),gFlash)}},1000);
+    gEnd('¡Tiempo!',`<p>${score} aciertos.</p>`,Math.max(10,xp),gFlash);missShow()}},1000);
   next()}
 
 /* ===== Urgencias: cinemática + minijuego del paciente ===== */
@@ -786,7 +792,7 @@ const erScene=st=>{
   ${step>=6?hearts(5,110,250,120):''}${nurse}${fx}${cap}`)};
 function playER(){
   view='games';renderNav();combo=0;clearInterval(tick);const m=$('#main');
-  const deck=shuf(QS);let qi=0,cur=null,mode='stress',good=0;const st={h:50,step:0,treat:0,over:false};
+  const deck=shuf(QS);let qi=0,cur=null,mode='stress',good=0;miss=[];const st={h:50,step:0,treat:0,over:false};
   const STEPS=['Limpiar la sangre','Conectar el electro','Poner la vía','Curar la herida','Vendar','Inyectar medicación'];
   m.innerHTML=`<div class="prog"><span>Urgencias</span><button class="btn ghost" id="mu" style="padding:4px 10px">Sonido</button></div><div id="scn"></div><div id="hud" style="margin:10px 0"></div><div class="card" id="qc"></div>${admin?'<div class="row"><button class="btn ghost" id="ok1">Admin: acertar</button><button class="btn ghost" id="ko1">Admin: fallar</button></div>':''}`;
   $('#mu').onclick=()=>{muted=!muted;if(muted)music(false);else music(true,mode)};
@@ -801,11 +807,11 @@ function playER(){
   const answer=(t,btn,forced)=>{
     if(st.over)return;const ok=forced!==undefined?forced:t===cur.opts[0];award(ok);
     document.querySelectorAll('#op .opt').forEach(b=>{b.disabled=true;if(b.textContent===cur.opts[0])b.classList.add('ok')});if(!ok&&btn)btn.classList.add('ko');
-    st.fail=!ok;if(ok){good++;st.h=Math.min(100,st.h+10);st.step++;st.treat=st.step;tone(660,.12,.05);setTimeout(()=>tone(880,.15,.05),130)}
+    st.fail=!ok;if(!ok)addMiss(cur.q,btn?t:null,cur.opts[0],cur.ex);if(ok){good++;st.h=Math.min(100,st.h+10);st.step++;st.treat=st.step;tone(660,.12,.05);setTimeout(()=>tone(880,.15,.05),130)}
     else{st.h=Math.max(0,st.h-18);const mm=$('#main');mm.classList.remove('shake');void mm.offsetWidth;mm.classList.add('shake');tone(140,.35,.07,'sawtooth');try{navigator.vibrate&&navigator.vibrate([150,50,150])}catch(e){}}
     scene();hud();danger(!ok);if(!ok)setTimeout(()=>danger(false),700);
-    if(st.h<=0){st.over=true;clearInterval(tick);tone(1000,1.6,.06);$('#fb').innerHTML='<div class="expl"><b>El paciente se ha puesto crítico.</b></div>';setTimeout(()=>gEnd('El paciente ha empeorado',`<p>${good} aciertos. Repasa y vuelve a intentarlo.</p>`,10,playER,'💔'),2200);return}
-    if(st.step>=6){st.over=true;$('#fb').innerHTML=`<div class="expl"><b>Correcto.</b> ${esc(cur.ex)}</div>`;setTimeout(()=>gEnd('¡Paciente estabilizado!',`<p>${good} aciertos. Todos los cuidados realizados.</p>`,60+Math.round(st.h/2),playER,'💚'),2600);return}
+    if(st.h<=0){st.over=true;clearInterval(tick);tone(1000,1.6,.06);$('#fb').innerHTML=`<div class="expl"><b>El paciente se ha puesto crítico.</b> ${esc(cur.ex)}</div><button class="btn" id="nx" style="width:100%">Ver resultado y repasar fallos</button>`;$('#nx').onclick=()=>{gEnd('El paciente ha empeorado',`<p>${good} aciertos.</p>`,10,playER,'💔');missShow()};return}
+    if(st.step>=6){st.over=true;clearInterval(tick);$('#fb').innerHTML=`<div class="expl"><b>Correcto.</b> ${esc(cur.ex)}</div><button class="btn" id="nx" style="width:100%">Ver resultado${miss.length?' y repasar fallos':''}</button>`;$('#nx').onclick=()=>{gEnd('¡Paciente estabilizado!',`<p>${good} aciertos. Todos los cuidados realizados.</p>`,60+Math.round(st.h/2),playER,'💚');missShow()};return}
     $('#fb').innerHTML=`<div class="expl"><b>${ok?'Correcto.':'Incorrecto.'}</b> ${esc(cur.ex)}</div><button class="btn" id="nx">Siguiente</button>`;$('#nx').onclick=ask};
   scene();hud();danger(false);ask();
   if(admin){$('#ok1').onclick=()=>answer(null,null,true);$('#ko1').onclick=()=>answer(null,null,false)}}
@@ -1117,10 +1123,10 @@ function gRonda(){
 const rFicha=n=>TH.find(t=>lab(t)===n)||TH.find(t=>t.n.includes(n));
 function rReview(log){
   const ko=log.filter(x=>!x.ok).length,m=$('#main');
-  m.insertAdjacentHTML('beforeend',`<div class="card"><h2>Repasa tus respuestas</h2><div class="chips" style="margin:8px 0 12px"><button class="chip rvf on" data-f="all">Todas ${log.length}</button><button class="chip rvf" data-f="ko" ${ko?'':'disabled'}>Fallos ${ko}</button></div><div id="rv"></div></div>`);
+  m.insertAdjacentHTML('beforeend',`<div class="card"><h2>Repasa tus respuestas</h2><div class="chips" style="margin:8px 0 12px"><button class="chip rvf ${ko?'':'on'}" data-f="all">Todas ${log.length}</button><button class="chip rvf ${ko?'on':''}" data-f="ko" ${ko?'':'disabled'}>Fallos ${ko}</button></div><div id="rv"></div></div>`);
   const draw=f=>{$('#rv').innerHTML=log.map((x,k)=>f==='ko'&&x.ok?'':`<div class="rvi ${x.ok?'ok':'ko'}"><div class="mute">${x.ok?'✔':'✘'} Hab. ${x.h||k+1}${x.urg?' · 🚨 urgente':''}</div><p>${esc(x.c[0])}</p>${x.note?`<div>En el parte ponía: <b>${esc(x.note)}</b> · ${x.bad?'era una trampa':'estaba bien'}</div>`:''}${x.ok?'':`<div>Tu respuesta: <b class="bad">${x.to?'se acabó el tiempo':esc(x.a||'—')}</b></div>`}<div>Correcta: <b class="good">${esc(x.c[1])}</b></div><div class="mute">${esc(x.c[2])}</div><button class="btn ghost" data-t="${k}">Ver su ficha</button></div>`).join('');
     $('#rv').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>mapInfo(rFicha(log[b.dataset.t].c[1])))};
-  m.querySelectorAll('.rvf').forEach(b=>b.onclick=()=>{m.querySelectorAll('.rvf').forEach(z=>z.classList.toggle('on',z===b));draw(b.dataset.f)});draw('all');window.scrollTo(0,0);$('#rvb').onclick=()=>$('#rv').parentNode.scrollIntoView({behavior:'smooth'})}
+  m.querySelectorAll('.rvf').forEach(b=>b.onclick=()=>{m.querySelectorAll('.rvf').forEach(z=>z.classList.toggle('on',z===b));draw(b.dataset.f)});draw(ko?'ko':'all');window.scrollTo(0,0);$('#rvb').onclick=()=>$('#rv').parentNode.scrollIntoView({behavior:'smooth'})}
 function playRonda(){
   clearInterval(tick);combo=0;const m=$('#main');
   const deck=shuf(RC).slice(0,12);let i=0,lives=3,good=0,pts=0,state='wait',res=[],log=[],cur=null,t=1,tl=0,tot=20000,beat=0,open=false,bw='',fails=0,okrun=0;window._rts=[];const later=(f,ms)=>window._rts.push(setTimeout(f,ms));const clr=()=>{(window._rts||[]).forEach(clearTimeout);window._rts=[]};
@@ -1220,7 +1226,7 @@ function prioritize(l){const sc=q=>{const p=P(q.id);return (p.fail?0:p.s===0?1:2
 
 function runTest(list,title){
   if(!list.length){$('#main').innerHTML='<div class="card">No hay preguntas en esta selección.</div>';return}
-  view='test';renderNav();let i=0,hit=0;const items=list.map(q=>({q,o:shuf(q.opts)}));
+  view='test';renderNav();let i=0,hit=0;miss=[];const items=list.map(q=>({q,o:shuf(q.opts)}));
   const m=$('#main');
   function show(){
     const {q,o}=items[i];
@@ -1228,13 +1234,13 @@ function runTest(list,title){
     <div class="card"><span class="tag">${esc(q.cat)}</span><div class="q">${esc(q.q)}</div><div id="opts"></div><div id="fb"></div></div>`;
     o.forEach(t=>{const b=document.createElement('button');b.className='opt';b.textContent=t;if(t===q.opts[0])b.dataset.ok=1;b.onclick=()=>answer(t,b);$('#opts').append(b)})}
   function answer(t,btn){
-    const {q}=items[i],ok=t===q.opts[0];if(ok)hit++;const r=record(q,ok);
+    const {q}=items[i],ok=t===q.opts[0];if(ok)hit++;else addMiss(q.q,t,q.opts[0],q.ex);const r=record(q,ok);
     document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(b.textContent===q.opts[0])b.classList.add('ok')});
     if(!ok)btn.classList.add('ko');
     $('#fb').innerHTML=`<div class="expl"><b>${ok?'Correcto.':'Incorrecto.'}</b> ${esc(q.ex)}</div><p class="mute">+${r.gain} XP${r.combo>1?' · combo x'+r.combo:''}${ok?'':' · '+esc(pickFr(1))}</p><button class="btn" id="nx">${i+1<items.length?'Siguiente':'Ver resultado'}</button>`;
     $('#nx').onclick=()=>{i++;i<items.length?show():end()}}
   function end(){m.innerHTML=`<div class="card"><h2>Resultado</h2><div class="stats"><div class="stat"><b>${hit}/${items.length}</b><span class="mute">aciertos</span></div><div class="stat"><b>${Math.round(100*hit/items.length)}%</b><span class="mute">porcentaje</span></div></div><div class="row"><button class="btn" id="again">Otro test</button><button class="btn ghost" id="hm">Inicio</button></div></div>`;
-    $('#again').onclick=()=>go('test');$('#hm').onclick=()=>go('home')}
+    $('#again').onclick=()=>go('test');$('#hm').onclick=()=>go('home');missShow();window.scrollTo(0,0)}
   show()}
 
 /* ===== Tarjetas (cajas Leitner simplificadas) ===== */
@@ -1245,7 +1251,7 @@ function pickCards(m){
   mk('Todos los temas',QS);cats().forEach(c=>mk(c,QS.filter(q=>q.cat===c)))}
 function runCards(l,title){
   const deck=l.slice().sort((a,b)=>(P(a.id).box+Math.random())-(P(b.id).box+Math.random())).slice(0,20);
-  let i=0,flip=false;const m=$('#main');
+  let i=0,flip=false;const m=$('#main');miss=[];
   function show(){
     const q=deck[i];
     m.innerHTML=`<div class="prog"><span>${esc(title)} · caja ${P(q.id).box}</span><span>${i+1} / ${deck.length}</span></div>
@@ -1256,8 +1262,8 @@ function runCards(l,title){
     $('#fc').innerHTML=`<span class="tag" style="align-self:center">Respuesta</span><div class="q" style="color:var(--ok)">${esc(q.opts[0])}</div><div class="mute">${esc(q.ex)}</div>`;
     $('#ac').innerHTML=`<div class="row"><button class="btn ghost" id="no" style="flex:1">No la sabía</button><button class="btn" id="si" style="flex:1">La sabía</button></div>`;
     $('#no').onclick=()=>grade(false);$('#si').onclick=()=>grade(true)}
-  function grade(ok){const q=deck[i],p=P(q.id);p.box=ok?Math.min(4,p.box+1):0;if(!ok)p.fail=true;p.last=Date.now();save();i++;i<deck.length?show():done()}
-  function done(){m.innerHTML=`<div class="card"><h2>Mazo completado</h2><p class="mute">Vuelve mañana para repasar las tarjetas de las cajas bajas.</p><button class="btn" id="b">Otro mazo</button></div>`;$('#b').onclick=()=>go('cards')}
+  function grade(ok){const q=deck[i],p=P(q.id);p.box=ok?Math.min(4,p.box+1):0;if(!ok){p.fail=true;addMiss(q.q,null,q.opts[0],q.ex)}p.last=Date.now();save();i++;i<deck.length?show():done()}
+  function done(){m.innerHTML=`<div class="card"><h2>Mazo completado</h2><p class="mute">Vuelve mañana para repasar las tarjetas de las cajas bajas.</p><button class="btn" id="b">Otro mazo</button></div>`;$('#b').onclick=()=>go('cards');missShow();window.scrollTo(0,0)}
   show()}
 
 /* ===== Teóricas (flashcards con escuela) ===== */

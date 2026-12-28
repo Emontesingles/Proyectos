@@ -1036,7 +1036,7 @@ const RELC=[
 {n:'El parte',d:4200,t:'Concha le deja el parte de noche. Ocho notas, escritas a toda prisa.',f:t=>t(480,()=>{tone(150,.22,.14,'square');tone(90,.3,.14,'triangle')}),s:()=>[cvL(`${cvG('n3a','#a9744a','#6d4527')}<rect width="480" height="340" fill="url(#n3a)"/><path d="M0 70 H480 M0 170 H480 M0 270 H480" stroke="#5a371e" stroke-width="3" opacity=".5"/><circle cx="60" cy="60" r="130" fill="#ffe6a6" opacity=".22"/>`),cvL('<g fill="#e9dcc6" opacity=".7"><circle cx="78" cy="262" r="22"/><circle cx="52" cy="278" r="14"/><circle cx="404" cy="262" r="22"/><circle cx="432" cy="276" r="14"/></g>','cpop d6'),cvL(`<g transform="rotate(-5 240 170)"><rect x="104" y="44" width="272" height="240" rx="10" fill="#1f4fa0"/><rect x="104" y="44" width="26" height="240" rx="8" fill="#163a78"/><rect x="156" y="84" width="196" height="92" rx="5" fill="#fffdf2"/><text x="254" y="120" text-anchor="middle" font-size="24" font-weight="900" fill="#1a2747">PARTE</text><text x="254" y="152" text-anchor="middle" font-size="24" font-weight="900" fill="#1a2747">DE NOCHE</text><text x="254" y="236" text-anchor="middle" font-size="21" font-weight="800" fill="#ffd23f">Firmado: Concha</text></g>`,'cfeet')]},
 {n:'Demasiado amable',d:4600,t:'Demasiado amable. Aquí hay gato encerrado.',f:t=>t(900,()=>tone(165,.35,.08,'square')),s:()=>CUq('smug',cvBub(16,14,230,['Te lo dejo todo','apuntado, bonita.'],226,130,24),'4')},
 {n:'La trampa',d:5000,t:'Ha cambiado algunos nombres: justo las teóricas que más se confunden.',f:t=>{t(700,()=>tone(1200,.1,.03,'sawtooth'));t(1300,()=>tone(196,.4,.08,'sawtooth'))},s:()=>[cvL(`${cvG('n5a','#33406b','#161d38')}<rect width="480" height="340" fill="url(#n5a)"/>`),cvL(RELN(`<text x="102" y="74" font-size="26" font-weight="900" fill="#1a2747">Hab. 204</text><text x="102" y="130" font-size="21" font-weight="600" fill="#33324a">Línea flexible de defensa.</text><text x="102" y="184" font-size="21" font-weight="600" fill="#33324a">Prevención primaria.</text><text x="102" y="240" font-size="30" font-weight="900" fill="#1a2747">NE<tspan fill="#b3202e">WM</tspan>AN</text>`),'cup'),cvL('<ellipse cx="176" cy="234" rx="92" ry="31" fill="none" stroke="#d3303a" stroke-width="7" transform="rotate(-5 176 234)"/>','cpop d8'),cvL('<g transform="translate(366,238)"><circle r="42" fill="#d3303a"/><text y="21" text-anchor="middle" font-size="60" font-weight="900" fill="#fff">?</text></g>','cpop d14')]},
-{n:'Va a por café',d:4400,t:'Se va a por su café. Tienes cincuenta segundos antes de que vuelva.',f:t=>[400,900,1400,1900,2400].forEach(m=>t(m,()=>tone(110,.12,.1,'square'))),s:()=>[cvL(`${cvG('n6a','#6d86b5','#2c3a63')}<rect width="480" height="340" fill="url(#n6a)"/><path d="M0 0 L150 70 V230 L0 340Z" fill="#8199c6"/><path d="M480 0 L330 70 V230 L480 340Z" fill="#5a719f"/><path d="M0 340 H480 L330 230 H150Z" fill="#46587f"/><rect x="150" y="70" width="180" height="160" fill="#f7dfa6"/>`),cvL(`<g transform="translate(240,100) scale(1.04)">${bwFull('smug',1,1)}</g>`,'cback'),cvL(cvV('n6v')),cvL('<rect x="164" y="16" width="152" height="50" rx="9" fill="#12060a"/><text x="240" y="54" text-anchor="middle" font-size="38" font-weight="900" fill="#ff5252" letter-spacing="3">00:50</text>','cpop d9')]},
+{n:'Va a por café',d:4400,t:'Se va a por su café. Tienes noventa segundos antes de que vuelva.',f:t=>[400,900,1400,1900,2400].forEach(m=>t(m,()=>tone(110,.12,.1,'square'))),s:()=>[cvL(`${cvG('n6a','#6d86b5','#2c3a63')}<rect width="480" height="340" fill="url(#n6a)"/><path d="M0 0 L150 70 V230 L0 340Z" fill="#8199c6"/><path d="M480 0 L330 70 V230 L480 340Z" fill="#5a719f"/><path d="M0 340 H480 L330 230 H150Z" fill="#46587f"/><rect x="150" y="70" width="180" height="160" fill="#f7dfa6"/>`),cvL(`<g transform="translate(240,100) scale(1.04)">${bwFull('smug',1,1)}</g>`,'cback'),cvL(cvV('n6v')),cvL('<rect x="164" y="16" width="152" height="50" rx="9" fill="#12060a"/><text x="240" y="54" text-anchor="middle" font-size="38" font-weight="900" fill="#ff5252" letter-spacing="3">01:30</text>','cpop d9')]},
 {n:'Boli en mano',d:4800,t:'Firma lo que está bien. Tacha lo que está mal. Y que no te pille.',f:t=>{t(250,()=>tone(392,.15,.06,'square'));t(450,()=>tone(523,.3,.06,'square'))},s:()=>[cvL(`${cvG('n7a','#21a694','#0b4f49')}<rect width="480" height="340" fill="url(#n7a)"/>${Array.from({length:9},(_,i)=>`<path d="M-20 ${i*46} L500 ${i*46-120} V${i*46-108} L-20 ${i*46+16}Z" fill="#fff" opacity=".09"/>`).join('')}`),cvL(gBust(190,196,2.7,'s'),'cleftin'),cvL(pPen(384,226,1.35,6),'cup d3')]}];
 const RELW=[
 {n:'Concha, muda',d:5000,t:'Ocho de ocho. Concha no dice nada. Es la primera vez desde 1988.',f:t=>t(700,()=>tone(233,.5,.06,'sawtooth')),s:()=>[cvL(`${cvG('w1a','#5a6aa0','#1e2747')}<rect width="480" height="340" fill="url(#w1a)"/>`),cvL(`<g transform="translate(300,186) scale(2.05)">${bwBody}${bwFace('wow')}</g>`,'cright2'),cvL(`<g transform="rotate(-6 100 220)"><rect x="18" y="146" width="164" height="176" rx="6" fill="#fffdf2" stroke="#c9b98f" stroke-width="2"/><text x="100" y="188" text-anchor="middle" font-size="24" font-weight="900" fill="#1a2747">PARTE</text><path d="M40 210 H160 M40 230 H160 M40 250 H160" stroke="#cfd8e6" stroke-width="4"/><text x="100" y="304" text-anchor="middle" font-size="42" font-weight="900" fill="#15803d">8/8 ✓</text></g>`,'cup d5')]},
@@ -1056,14 +1056,14 @@ const relDeck=()=>{const nb=3+(Math.random()<.5?1:0),used=new Set(),L=[];
  let d;do{d=shuf(L)}while(d[0].bad&&d[1].bad);return d};
 /* dos juegos, dos turnos: mañana (sala con paciente) y noche (control con el parte) */
 const modeCards=(a,b)=>`<div class="mcard day"><div class="mimg">${rScene(rPat(RC[0][0],1),'wait',false,'')}<span class="mtag">☀️ Turno de mañana</span></div><div class="mbd"><h2>Ronda de planta</h2><p><b>Pasa por 12 habitaciones.</b> Lee el caso de cada paciente y elige su teórica entre cuatro.</p><div class="mfx"><span>🏥 12 pacientes</span><span>♥ 3 vidas</span><span>🚨 Urgentes</span></div><button class="btn" id="${a}">Empezar la ronda</button></div></div>
-<div class="mcard night"><div class="mimg">${relScene('s').replace('id="rcon" class="rcon"','transform="translate(87,172) scale(.5) translate(0,-230)"')}<span class="mtag">🌙 Turno de noche</span></div><div class="mbd"><h2>El relevo de las 22:00</h2><p><b>Caza las trampas de Concha.</b> Revisa su parte: firma las notas buenas y tacha las que ha cambiado.</p><div class="mfx"><span>📋 8 notas</span><span>⏱️ 50 segundos</span><span>✍️ Firmar o tachar</span></div><button class="btn" id="${b}">Abrir el parte</button></div></div>`;
+<div class="mcard night"><div class="mimg">${relScene('s').replace('id="rcon" class="rcon"','transform="translate(87,172) scale(.5) translate(0,-230)"')}<span class="mtag">🌙 Turno de noche</span></div><div class="mbd"><h2>El relevo de las 22:00</h2><p><b>Caza las trampas de Concha.</b> Revisa su parte: firma las notas buenas y tacha las que ha cambiado.</p><div class="mfx"><span>📋 8 notas</span><span>⏱️ 90 segundos</span><span>✍️ Firmar o tachar</span></div><button class="btn" id="${b}">Abrir el parte</button></div></div>`;
 function gRelevo(){
   view='games';renderNav();clearInterval(tick);combo=0;
-  $('#main').innerHTML=`<div class="card" style="text-align:center"><div id="rsc">${SV(`${RDEF}${bwRays('#26355c','#30426f')}<g class="breathe">${gBust(130,150,1.65,'s')}</g>${pPen(222,196,.8,6)}${bwBust(362,146,1.16,'smug','stay')}`)}</div><h2 style="margin-top:12px">El relevo de las 22:00</h2><p class="mute">Concha te ha dejado el parte de noche: ocho notas, cada una con su teórica. Al menos tres están mal <b>a propósito</b>. <b>Firma</b> las buenas y <b>tacha</b> las malas, y di cuál era la correcta. Tienes 50 segundos hasta que vuelva de su café; el reloj se para mientras lees la explicación.</p><button class="btn bigbtn" id="rs">¡Empezar el turno!</button></div>`;
+  $('#main').innerHTML=`<div class="card" style="text-align:center"><div id="rsc">${SV(`${RDEF}${bwRays('#26355c','#30426f')}<g class="breathe">${gBust(130,150,1.65,'s')}</g>${pPen(222,196,.8,6)}${bwBust(362,146,1.16,'smug','stay')}`)}</div><h2 style="margin-top:12px">El relevo de las 22:00</h2><p class="mute">Concha te ha dejado el parte de noche: ocho notas, cada una con su teórica. Al menos tres están mal <b>a propósito</b>. <b>Firma</b> las buenas y <b>tacha</b> las malas, y di cuál era la correcta. Tienes 90 segundos hasta que vuelva de su café; el reloj se para mientras lees la explicación.</p><button class="btn bigbtn" id="rs">¡Empezar el turno!</button></div>`;
   $('#rs').onclick=()=>rCine(playRelevo,0,false,RELC)}
 function playRelevo(){
-  clearInterval(tick);combo=0;view='games';const m=$('#main'),deck=relDeck(),TOT=50000;
-  let i=0,left=TOT,run=false,pts=0,good=0,streak=0,cur=null,beat=0,cu=0,pi=0,warn=0,log=[],res=[];
+  clearInterval(tick);combo=0;view='games';const m=$('#main'),deck=relDeck(),TOT=90000;
+  let i=0,left=TOT,run=false,pts=0,good=0,streak=0,cur=null,beat=0,cu=0,pi=0,warn=0,log=[],res=[],hold=false;
   (window._rts||[]).forEach(clearTimeout);window._rts=[];const later=(f,ms)=>window._rts.push(setTimeout(f,ms)),clr=()=>{window._rts.forEach(clearTimeout);window._rts=[]};
   m.innerHTML=`<div class="prog"><span>El relevo de las 22:00</span><button class="btn ghost" id="mu" style="padding:4px 10px">Sonido</button></div><div id="hd" style="margin:6px 0"></div><div id="rsc"></div><div class="rbar" id="rb"><i></i></div><div id="qc" style="margin-top:12px;min-height:88vh"></div>`;
   $('#mu').onclick=()=>{muted=!muted};
@@ -1074,17 +1074,17 @@ function playRelevo(){
   const bar=()=>{const t=left/TOT,b=$('#rb');if(!b)return;b.className='rbar'+(t<.23?' low':t<.5?' mid':'');b.firstChild.style.width=t*100+'%';const c=$('#cl');if(c)c.textContent=Math.ceil(left/1000)};
   const wide=(mood='n')=>{cu=0;rs.onclick=null;rs.innerHTML=relScene(mood);place()};
   const cut=h=>{cu=1;rs.innerHTML=h};
-  const next=()=>{clr();if(i>=8)return finish();cur=deck[i];wide(left<TOT*.25?'w':'n');hud();bar();
+  const next=()=>{clr();hold=false;if(i>=8)return finish();cur=deck[i];wide(left<TOT*.25?'w':'n');hud();bar();
     $('#qc').innerHTML=`<div class="nota"><div class="nh"><span>Hab. ${210+i}</span><span>Nota ${i+1} de 8</span></div><p>${esc(cur.c[0])}</p><div class="nt"><small>Teórica</small><b id="nn">${esc(cur.name)}</b></div></div><div id="op" class="nb2"><button class="opt nsi" ${cur.bad?'':'data-ok="1"'}>✍️ Firmar</button><button class="opt nno" ${cur.bad?'data-ok="1"':''}>✘ Tachar</button></div><div id="fb"></div>`;
     $('.nsi').onclick=()=>decide(true);$('.nno').onclick=()=>decide(false);see();run=true;tone(520,.07,.05,'triangle')};
   const decide=sg=>{if(!run)return;
     if(sg){$('.nota').classList.add('firm');return end(!cur.bad,'firmar','sign')}
     $('#nn').classList.add('tch');tone(900,.09,.04,'sawtooth');
     if(!cur.bad)return end(false,'tachar','strike');
-    cut(pauCU('sus'));
+    cut(pauCU('sus'));hold=true;
     const conf=(RCONF[cur.c[1]]||[]).filter(x=>x!==cur.name),pool=shuf(RN.filter(x=>x!==cur.c[1]&&x!==cur.name&&!conf.includes(x)));
     const o=shuf([cur.c[1],...conf.slice(0,1),...pool].slice(0,4));
-    $('#op').className='nb2 nb4';$('#op').innerHTML='<p style="margin:0;font-weight:800;grid-column:1/-1">¡Bien visto! ¿Quién es la correcta?</p>';
+    $('#op').className='nb2 nb4';$('#op').innerHTML='<p style="margin:0;font-weight:800;grid-column:1/-1">¡Bien visto! ¿Quién es la correcta?<br><small class="mute">⏸ Reloj parado: lee con calma</small></p>';
     o.forEach(x=>{const b=document.createElement('button');b.className='opt';b.textContent=x;if(x===cur.c[1])b.dataset.ok=1;b.onclick=()=>{if(!run)return;if(x!==cur.c[1])b.classList.add('ko');end(x===cur.c[1],'tachar y poner '+x,x===cur.c[1]?'trap':'name')};$('#op').append(b)});
     later(()=>{if(run)wide('s')},1100)};
   const end=(ok,a,kind)=>{run=false;clr();const c=cur.c,last=i+1>=8;award(ok);res.push(ok);log.push({c,ok,a,to:kind==='to',h:210+i,note:cur.name,bad:cur.bad});
@@ -1092,27 +1092,27 @@ function playRelevo(){
     let gain=0;if(ok){good++;streak++;gain=(kind==='trap'?40:20)+Math.min(streak,8)*3+Math.round(left/TOT*10);pts+=gain;tone(660,.1,.05);setTimeout(()=>tone(990,.14,.05),110)}
     else{streak=0;tone(150,.3,.07,'sawtooth');m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake');try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}
     const why=cur.bad?`Era <b>${esc(c[1])}</b>, no ${esc(cur.name)}. `:ok?'':`La nota estaba bien. `;
-    $('#fb').innerHTML=ok?`<div class="expl" style="padding:8px 12px"><b>+${gain}</b> · ${why}${esc(c[2])}</div>`:`<div class="expl"><b>${kind==='to'?'¡Se acabó el tiempo!':'Incorrecto.'}</b> ${why}${esc(c[2])}</div><button class="btn" id="sg">Siguiente</button>`;
+    $('#fb').innerHTML=ok?`<div class="expl" style="padding:8px 12px"><b>+${gain}</b> · ${why}${esc(c[2])}</div><button class="btn" id="sg">Siguiente</button>`:`<div class="expl"><b>${kind==='to'?'¡Se acabó el tiempo!':'Incorrecto.'}</b> ${why}${esc(c[2])}</div><button class="btn" id="sg">Siguiente</button>`;
     hud();i++;
     if(ok){see();const trap=kind==='trap',z=streak===3;
       cut(pauCU(trap?'arms':['fist','wink','proud'][pi++%3]));
       if(trap)later(()=>cut(bwCU('grudge')+`<div class="bwq small"><b>Concha, desde el pasillo</b>«${esc(bwPick('r_trap'))}»</div>`),1100);
       else if(z)later(()=>{cut(bwZ());tone(196,.1,.07,'square');setTimeout(()=>tone(131,.25,.07,'square'),110)},900);
-      if(!last)later(next,trap?2700:z?1700:1150)}
+      if(!last)$('#sg').onclick=next}
     else{const mood=kind==='to'||kind==='sign'?'shout':kind==='strike'?'angry':'smug',q=bwPick('r_'+kind),back=()=>{if(cu!==2)return;wide('w');seeFb()};
       see();cut(pauCU('shock'));later(seeFb,60);
       later(()=>{see();cut(bwEyes('angry'));cu=2;rs.onclick=back;tone(70,.4,.09,'sawtooth')},850);
       later(()=>{if(cu!==2)return;rs.innerHTML=bwCU(mood)+`<div class="bwq"><b>Concha, 38 años en la planta</b>«${esc(q)}»</div>`;tone(98,.22,.08,'square');tone(147,.3,.05,'sawtooth')},1450);
-      later(back,3900);if(!last&&kind!=='to')later(next,5600);$('#sg').onclick=next}
+      later(back,3900);$('#sg').onclick=next}
     if(last||kind==='to'){let b=$('#sg');if(!b){$('#fb').insertAdjacentHTML('beforeend','<button class="btn" id="sg"></button>');b=$('#sg')}b.textContent='Ver resultados y respuestas';b.style.width='100%';b.onclick=finish}
     if(ok)seeFb()};
   const finish=()=>{clearInterval(tick);clr();run=false;const perf=good===8,win=good>=6;
     const show=()=>{gEnd(perf?'¡Turno perfecto!':win?'¡Turno superado!':'Concha te ha pillado',`<div id="rsc" style="margin-bottom:8px">${win?pauCU('arms'):bwCU('shout')}</div><div class="bwq" style="text-align:left"><b>Concha</b>«${esc(perf?'…':bwPick(win?'r_win':'r_end'))}»</div><p>${good} de 8 notas bien resueltas · trampas cazadas: ${log.filter(x=>x.bad&&x.ok).length} de ${deck.filter(x=>x.bad).length} · <b>${pts}</b> puntos.</p><button class="btn" id="rvb" style="width:100%">📋 Repasar mis respuestas</button>`,good*6+Math.round(pts/10)+(perf?40:win?20:0),playRelevo,'');rReview(log)};
     perf?rCine(show,0,false,RELW):show()};
-  tick=setInterval(()=>{if(!run||$('#ov').className==='on')return;left=Math.max(0,left-100);bar();beat+=100;
-    if(beat>=300+left/TOT*600){beat=0;tone(left<12000?150:115,.05,left<12000?.09:.05,'square')}
+  tick=setInterval(()=>{if(!run||hold||$('#ov').className==='on')return;left=Math.max(0,left-100);bar();beat+=100;
+    if(beat>=300+left/TOT*600){beat=0;tone(left<20000?150:115,.05,left<20000?.09:.05,'square')}
     if(!cu&&left%2000===0)place();
-    if(!cu&&((warn===0&&left<=25000)||(warn===1&&left<=10000))){warn++;cut(bwEyes('angry'));tone(82,.4,.08,'sawtooth');later(()=>{if(run)wide('w')},800)}
+    if(!cu&&((warn===0&&left<=45000)||(warn===1&&left<=18000))){warn++;cut(bwEyes('angry'));tone(82,.4,.08,'sawtooth');later(()=>{if(run)wide('w')},800)}
     if(left<=0){if(admin&&AH.all){left=TOT;return}const rest=deck.slice(i+1);end(false,'—','to');rest.forEach((n,k)=>log.push({c:n.c,ok:false,a:'—',to:true,h:210+i+k,note:n.name,bad:n.bad}))}},100);
   next()}
 function gRonda(){

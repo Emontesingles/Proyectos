@@ -1152,7 +1152,7 @@ function playRonda(){
     document.querySelectorAll('#op .opt').forEach(b=>{b.disabled=true;if(b.textContent===c[1])b.classList.add('ok')});if(!ok&&btn)btn.classList.add('ko');
     if(ok){good++;okrun++;fails=0;tone(660,.1,.05);setTimeout(()=>tone(990,.14,.05),110)}else{lives--;okrun=0;fails++;if(o!==null||forced===false){tone(150,.3,.07,'sawtooth')}const mm=$('#main');mm.classList.remove('shake');void mm.offsetWidth;mm.classList.add('shake');try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}
     const timeout=o===null&&forced===undefined;const quip=ok&&okrun>=2&&okrun!==3&&Math.random()<.4?`<div class="bwq small"><b>Concha, refunfuñando</b>«${esc(bwPick('ok'))}»</div>`:'';
-    $('#fb').innerHTML=ok?`<div class="expl" style="padding:8px 12px"><b>+${gain}</b> · ${esc(c[2])}</div>${quip}`:`<div class="expl"><b>${o===null&&forced===undefined?'¡Se acabó el tiempo!':'Incorrecto.'}</b> ${esc(c[2])}</div><button class="btn" id="sg">Siguiente</button>`;
+    $('#fb').innerHTML=ok?`<div class="expl" style="padding:8px 12px"><b>+${gain}</b> · ${esc(c[2])}</div>${quip}<button class="btn" id="sg">Siguiente</button>`:`<div class="expl"><b>${o===null&&forced===undefined?'¡Se acabó el tiempo!':'Incorrecto.'}</b> ${esc(c[2])}</div><button class="btn" id="sg">Siguiente</button>`;
     if(!ok){see();bw='push';tone(110,.3,.07,'sawtooth')}
     hud();draw();i++;
     if(!ok){const mood=timeout||fails>=2?'shout':(i%2?'angry':'smug');const q=timeout?bwPick('to'):bwPick('ko');
@@ -1162,9 +1162,9 @@ function playRonda(){
       later(()=>{if(bw!=='push')return;$('#rsc').innerHTML=bwCU(mood)+`<div class="bwq"><b>Concha, 38 años en la planta${fails>=2?' · «¡Te quito el paciente!»':''}</b>«${esc(q)}»</div>`;tone(98,.22,.08,'square');tone(147,.3,.05,'sawtooth');},1450);
       later(wide,3900)}
     const go1=()=>{clr();hud();next()};
-    if(!ok)$('#sg').onclick=go1;if(ok&&okrun===3){see();later(()=>{$('#rsc').classList.remove('rin');$('#rsc').innerHTML=bwZ();tone(196,.1,.07,'square');setTimeout(()=>tone(131,.25,.07,'square'),110)},500);later(()=>draw(),1300)}
+    $('#sg').onclick=go1;if(ok&&okrun===3){see();later(()=>{$('#rsc').classList.remove('rin');$('#rsc').innerHTML=bwZ();tone(196,.1,.07,'square');setTimeout(()=>tone(131,.25,.07,'square'),110)},500);later(()=>draw(),1300)}
     if(i>=deck.length||lives<=0){let b=$('#sg');if(!b){$('#fb').insertAdjacentHTML('beforeend','<button class="btn" id="sg"></button>');b=$('#sg')}b.textContent='Ver resultados y respuestas';b.style.width='100%';b.onclick=go1;const r=b.getBoundingClientRect();if(ok&&r.bottom>innerHeight-10)window.scrollBy({top:r.bottom-innerHeight+16,behavior:'smooth'})}
-    else later(go1,ok?(okrun===3?1500:1100):5600)};
+    else if(ok){const r=$('#sg').getBoundingClientRect();if(r.bottom>innerHeight-10)window.scrollBy({top:r.bottom-innerHeight+16,behavior:'smooth'})}};
   const finish=()=>{clearInterval(tick);clr();const win=lives>0;
     gEnd(win?'¡Ronda completada!':'Ronda interrumpida',`<div id="rsc" style="margin-bottom:8px">${bwCU(win?'smug':'shout')}</div><div class="bwq" style="text-align:left"><b>Concha</b>«${esc(bwPick(win?'win':'end'))}»</div><p>${good} de ${log.length} pacientes bien atendidos · <b>${pts}</b> puntos.</p><button class="btn" id="rvb" style="width:100%">📋 Repasar mis respuestas</button>`,good*5+Math.round(pts/10)+(win?20:0),playRonda,'');
     rReview(log)};
